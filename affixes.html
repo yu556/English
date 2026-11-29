@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#0f766e" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <title>否定前缀 · 词缀背单词</title>
+  <title>词缀课 · 背单词</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet" />
@@ -306,6 +306,161 @@
       font-family: "IBM Plex Mono", monospace;
     }
 
+    .lesson-switch {
+      display: flex;
+      gap: 6px;
+      padding: 10px 14px 0;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .lesson-switch::-webkit-scrollbar { display: none; }
+
+    .lesson-chip {
+      flex: 0 0 auto;
+      font: inherit;
+      cursor: pointer;
+      border: 1px solid transparent;
+      background: #f5f0e8;
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 8px 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      min-height: 36px;
+    }
+    .lesson-chip.active {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .motto {
+      margin-bottom: 12px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      color: #78350f;
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+
+    .group-memory {
+      flex: 1 1 180px;
+      color: var(--ink);
+      font-size: 0.82rem;
+    }
+
+    .formula {
+      font-family: "IBM Plex Mono", ui-monospace, monospace;
+      font-size: 0.74rem;
+      color: var(--accent);
+      margin-top: 2px;
+    }
+
+    .aff {
+      color: #0f766e;
+      background: #ccfbf1;
+      border-radius: 4px;
+      padding: 0 1px;
+    }
+
+    .pair .note-line,
+    .pair .example-line {
+      font-size: 0.78rem;
+      line-height: 1.4;
+    }
+    .pair .note-line { color: #9a3412; }
+    .pair .example-line { color: var(--muted); }
+    .pair.solo .pair-row { grid-template-columns: 1fr; }
+
+    .plan-intro {
+      margin-bottom: 14px;
+      padding: 14px;
+      border-radius: 14px;
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+      color: #115e59;
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+    .plan-intro strong { color: var(--ink); }
+
+    .plan-week {
+      margin-bottom: 16px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      overflow: hidden;
+      background: #fff;
+    }
+    .plan-week-head {
+      padding: 12px 14px;
+      background: linear-gradient(180deg, #fffefb, #f8f4ec);
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: baseline;
+      justify-content: space-between;
+    }
+    .plan-week-head h3 {
+      font-family: Fraunces, Georgia, serif;
+      font-size: 1.05rem;
+    }
+    .plan-week-head span { color: var(--muted); font-size: 0.8rem; }
+
+    .plan-day {
+      display: grid;
+      grid-template-columns: 52px 1fr auto;
+      gap: 10px;
+      align-items: center;
+      padding: 12px 14px;
+      border-top: 1px solid #f0ebe3;
+    }
+    .plan-day:first-of-type { border-top: none; }
+    .plan-day.done { background: #f0fdf4; }
+    .plan-day.today { background: #fff7ed; }
+    .plan-day-num {
+      font-family: "IBM Plex Mono", ui-monospace, monospace;
+      font-weight: 600;
+      color: var(--accent);
+      font-size: 0.85rem;
+    }
+    .plan-day-title {
+      font-weight: 600;
+      font-size: 0.95rem;
+      line-height: 1.3;
+    }
+    .plan-day-meta {
+      margin-top: 3px;
+      color: var(--muted);
+      font-size: 0.78rem;
+      line-height: 1.4;
+    }
+    .plan-day-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      justify-content: flex-end;
+    }
+    .plan-day-actions .btn {
+      min-height: 40px;
+      padding: 8px 10px;
+      font-size: 0.8rem;
+    }
+    .shell.plan-mode .lesson-switch,
+    .shell.plan-mode .filters { display: none; }
+
+    @media (max-width: 860px) {
+      .plan-day {
+        grid-template-columns: 44px 1fr;
+      }
+      .plan-day-actions {
+        grid-column: 1 / -1;
+        justify-content: stretch;
+      }
+      .plan-day-actions .btn { flex: 1; }
+    }
+
     /* Browse */
     .group { margin-bottom: 20px; }
     .group:last-child { margin-bottom: 0; }
@@ -387,9 +542,12 @@
 
     /* 只看中文 */
     .main.hide-en .pair .en,
+    .main.hide-en .pair .formula,
     .main.hide-en .pair .meta-row,
     .main.hide-en .pair .ipa,
     .main.hide-en .pair .arrow,
+    .main.hide-en .pair .note-line,
+    .main.hide-en .pair .example-line,
     .main.hide-en .pair-actions {
       display: none !important;
     }
@@ -417,6 +575,12 @@
     .main.hide-en .pair.revealed .ipa,
     .main.hide-en .pair.revealed .pair-actions {
       display: flex !important;
+    }
+
+    .main.hide-en .pair.revealed .formula,
+    .main.hide-en .pair.revealed .note-line,
+    .main.hide-en .pair.revealed .example-line {
+      display: block !important;
     }
 
     .main.hide-en .pair.revealed .ipa {
@@ -885,20 +1049,20 @@
             <small>国际音标 · 点击发音</small>
           </a>
           <a href="affixes.html" class="active" aria-current="page">
-            ② 词缀课 · 否定前缀
-            <small>in / im / ir / il / un / dis / de / mis</small>
+            ② 词缀课
+            <small>否定 · 意义 · 词性 · 后缀</small>
           </a>
         </nav>
       </div>
-      <div class="side-note">通勤时可先筛一个词缀，用闪卡或测验；每个词都能点发音。</div>
+      <div class="side-note">先打开「计划」按天背。每天只背一组词缀，先看口诀再闪卡。</div>
     </aside>
 
     <div class="main-col">
       <div class="wrap">
         <div class="topbar">
           <div class="brand">
-            <h1>否定前缀</h1>
-            <p>词缀课第二节 · 浏览 / 闪卡 / 测验</p>
+            <h1>词缀课</h1>
+            <p>完整词性词缀 · 按计划背单词</p>
           </div>
           <button type="button" class="mobile-course-btn" id="openCourse" aria-haspopup="dialog">
             课程菜单
@@ -908,7 +1072,8 @@
         <div class="shell">
           <div class="toolbar">
             <div class="modes" role="tablist" aria-label="学习模式">
-              <button type="button" data-mode="browse" class="active">浏览</button>
+              <button type="button" data-mode="plan" class="active">计划</button>
+              <button type="button" data-mode="browse">浏览</button>
               <button type="button" data-mode="flash">闪卡</button>
               <button type="button" data-mode="quiz">测验</button>
               <button type="button" data-mode="spell">拼写</button>
@@ -919,6 +1084,7 @@
             </div>
           </div>
 
+          <div class="lesson-switch" id="lessonBar" aria-label="选择词缀课"></div>
           <div class="filters" id="filters" aria-label="词缀筛选"></div>
           <div class="main" id="main"></div>
         </div>
@@ -936,152 +1102,202 @@
         <small>国际音标 · 点击发音</small>
       </a>
       <a href="affixes.html" class="active" aria-current="page">
-        ② 词缀课 · 否定前缀
-        <small>in / im / ir / il / un / dis / de / mis</small>
+        ② 词缀课
+        <small>否定 · 意义 · 词性 · 后缀</small>
       </a>
     </nav>
   </div>
 
+  <script src="affix-data.js"></script>
   <script>
-    const WORDS = [
-      { prefix: "in-", word: "inexpensive", pos: "adj.", meaning: "便宜的；不贵的；廉价的", base: "expensive", baseMeaning: "昂贵的；价格高的", ipa: "/ˌɪnɪkˈspensɪv/", baseIpa: "/ɪkˈspensɪv/", example: "Check out the various inexpensive ways to tour the city." },
-      { prefix: "in-", word: "incorrect", pos: "adj.", meaning: "不正确的；错误的", base: "correct", baseMeaning: "正确的；无误的", ipa: "/ˌɪnkəˈrekt/", baseIpa: "/kəˈrekt/" },
-      { prefix: "in-", word: "indirect", pos: "adj.", meaning: "间接的；迂回的", base: "direct", baseMeaning: "直接的；直截了当的", ipa: "/ˌɪndəˈrekt/", baseIpa: "/dəˈrekt/" },
-      { prefix: "in-", word: "inactive", pos: "adj.", meaning: "不活跃的；不活动的；闲置的", base: "active", baseMeaning: "活跃的；积极的；主动的", ipa: "/ɪnˈæktɪv/", baseIpa: "/ˈæktɪv/" },
-      { prefix: "in-", word: "inaccurate", pos: "adj.", meaning: "不准确的；有误差的", base: "accurate", baseMeaning: "准确的；精确的", ipa: "/ɪnˈækjərət/", baseIpa: "/ˈækjərət/" },
-      { prefix: "in-", word: "independent", pos: "adj.", meaning: "独立的；自主的；自立的", base: "dependent", baseMeaning: "依靠的；依赖的", ipa: "/ˌɪndɪˈpendənt/", baseIpa: "/dɪˈpendənt/" },
-      { prefix: "in-", word: "inconvenient", pos: "adj.", meaning: "不便的；不方便的；麻烦的", base: "convenient", baseMeaning: "方便的；便利的", ipa: "/ˌɪnkənˈviːniənt/", baseIpa: "/kənˈviːniənt/" },
-      { prefix: "in-", word: "inappropriate", pos: "adj.", meaning: "不合适的；不恰当的；不得体的", base: "appropriate", baseMeaning: "合适的；恰当的；适宜的", ipa: "/ˌɪnəˈprəʊpriət/", baseIpa: "/əˈprəʊpriət/" },
-      { prefix: "in-", word: "invisible", pos: "adj.", meaning: "看不见的；隐形的；无形的", base: "visible", baseMeaning: "可见的；看得见的；明显的", ipa: "/ɪnˈvɪzəbl/", baseIpa: "/ˈvɪzəbl/" },
-      { prefix: "in-", word: "inefficient", pos: "adj.", meaning: "效率低的；低效的", base: "efficient", baseMeaning: "高效的；有效率的", ipa: "/ˌɪnɪˈfɪʃnt/", baseIpa: "/ɪˈfɪʃnt/" },
-      { prefix: "in-", word: "incomplete", pos: "adj.", meaning: "不完全的；不完整的；未完成的", base: "complete", baseMeaning: "完全的；完整的；完成的", ipa: "/ˌɪnkəmˈpliːt/", baseIpa: "/kəmˈpliːt/" },
-      { prefix: "in-", word: "inconvenience", pos: "n.", meaning: "不便；麻烦；打扰", base: "convenience", baseMeaning: "方便；便利；便利设施", ipa: "/ˌɪnkənˈviːniəns/", baseIpa: "/kənˈviːniəns/", example: "The inconvenience caused by the machine was acceptable." },
-      { prefix: "in-", word: "inaccuracy", pos: "n.", meaning: "不精确；误差；不准确", base: "accuracy", baseMeaning: "准确性；精确度", ipa: "/ɪnˈækjərəsi/", baseIpa: "/ˈækjərəsi/" },
-      { prefix: "in-", word: "independence", pos: "n.", meaning: "独立；自主；独立日", base: "dependence", baseMeaning: "依靠；依赖", ipa: "/ˌɪndɪˈpendəns/", baseIpa: "/dɪˈpendəns/" },
-      { prefix: "in-", word: "inability", pos: "n.", meaning: "无能；无法；不能", base: "ability", baseMeaning: "能力；才能", ipa: "/ˌɪnəˈbɪləti/", baseIpa: "/əˈbɪləti/" },
-      { prefix: "in-", word: "incompetence", pos: "n.", meaning: "无能；不称职；不胜任", base: "competence", baseMeaning: "能力；胜任；资格", ipa: "/ɪnˈkɒmpɪtəns/", baseIpa: "/ˈkɒmpɪtəns/" },
-      { prefix: "in-", word: "injustice", pos: "n.", meaning: "不公平；不公正；冤屈", base: "justice", baseMeaning: "公平；正义；司法", ipa: "/ɪnˈdʒʌstɪs/", baseIpa: "/ˈdʒʌstɪs/" },
-      { prefix: "im-", word: "impossible", pos: "adj.", meaning: "不可能的；办不到的", base: "possible", baseMeaning: "可能的；可行的", ipa: "/ɪmˈpɒsəbl/", baseIpa: "/ˈpɒsəbl/", example: "She found it impossible to finish all these tasks." },
-      { prefix: "im-", word: "impolite", pos: "adj.", meaning: "不礼貌的；失礼的；粗鲁的", base: "polite", baseMeaning: "礼貌的；客气的", ipa: "/ˌɪmpəˈlaɪt/", baseIpa: "/pəˈlaɪt/" },
-      { prefix: "im-", word: "impatient", pos: "adj.", meaning: "不耐心的；急躁的；不耐烦的", base: "patient", baseMeaning: "耐心的；有耐性的", ipa: "/ɪmˈpeɪʃnt/", baseIpa: "/ˈpeɪʃnt/" },
-      { prefix: "im-", word: "imperfect", pos: "adj.", meaning: "不完美的；有缺陷的", base: "perfect", baseMeaning: "完美的；完善的；十足的", ipa: "/ɪmˈpɜːfɪkt/", baseIpa: "/ˈpɜːfɪkt/" },
-      { prefix: "im-", word: "improper", pos: "adj.", meaning: "不合适的；不正当的；不得体的", base: "proper", baseMeaning: "合适的；正当的；适当的", ipa: "/ɪmˈprɒpə/", baseIpa: "/ˈprɒpə/" },
-      { prefix: "im-", word: "impractical", pos: "adj.", meaning: "不切实际的；不实用的", base: "practical", baseMeaning: "实际的；实用的；可行的", ipa: "/ɪmˈpræktɪkl/", baseIpa: "/ˈpræktɪkl/" },
-      { prefix: "im-", word: "immeasurable", pos: "adj.", meaning: "不可测量的；无法估量的；极大的", base: "measurable", baseMeaning: "可测量的；可衡量的", ipa: "/ɪˈmeʒərəbl/", baseIpa: "/ˈmeʒərəbl/" },
-      { prefix: "im-", word: "immoral", pos: "adj.", meaning: "不道德的；邪恶的", base: "moral", baseMeaning: "道德的；有道德的", ipa: "/ɪˈmɒrəl/", baseIpa: "/ˈmɒrəl/" },
-      { prefix: "im-", word: "immature", pos: "adj.", meaning: "不成熟的；幼稚的", base: "mature", baseMeaning: "成熟的；成年的", ipa: "/ˌɪməˈtʃʊə/", baseIpa: "/məˈtʃʊə/" },
-      { prefix: "im-", word: "immovable", pos: "adj.", meaning: "固定的；不可移动的；坚定的", base: "movable", baseMeaning: "可移动的；活动的", ipa: "/ɪˈmuːvəbl/", baseIpa: "/ˈmuːvəbl/" },
-      { prefix: "im-", word: "immobile", pos: "adj.", meaning: "静止的；不能移动的", base: "mobile", baseMeaning: "可移动的；流动的；手机的", ipa: "/ɪˈməʊbaɪl/", baseIpa: "/ˈməʊbaɪl/" },
-      { prefix: "ir-", word: "irregular", pos: "adj.", meaning: "不规律的；不规则的；不定期的", base: "regular", baseMeaning: "规律的；定期的；常规的", ipa: "/ɪˈreɡjələ/", baseIpa: "/ˈreɡjələ/", example: "The schedule for the project meetings is irregular." },
-      { prefix: "ir-", word: "irresponsible", pos: "adj.", meaning: "不负责的；不负责任的", base: "responsible", baseMeaning: "负责的；有责任的；可靠的", ipa: "/ˌɪrɪˈspɒnsəbl/", baseIpa: "/rɪˈspɒnsəbl/" },
-      { prefix: "ir-", word: "irreplaceable", pos: "adj.", meaning: "不可替代的；独一无二的", base: "replaceable", baseMeaning: "可替代的；可更换的", ipa: "/ˌɪrɪˈpleɪsəbl/", baseIpa: "/rɪˈpleɪsəbl/" },
-      { prefix: "ir-", word: "irresistible", pos: "adj.", meaning: "无法抗拒的；极诱人的", base: "resistible", baseMeaning: "可抵抗的；可抗拒的", ipa: "/ˌɪrɪˈzɪstəbl/", baseIpa: "/rɪˈzɪstəbl/" },
-      { prefix: "ir-", word: "irrelevant", pos: "adj.", meaning: "不相关的；无关紧要的", base: "relevant", baseMeaning: "相关的；切题的", ipa: "/ɪˈreləvənt/", baseIpa: "/ˈreləvənt/" },
-      { prefix: "il-", word: "illegal", pos: "adj.", meaning: "违法的；非法的", base: "legal", baseMeaning: "合法的；法律的", ipa: "/ɪˈliːɡl/", baseIpa: "/ˈliːɡl/", example: "This would make it illegal to import these types of snakes." },
-      { prefix: "il-", word: "illogical", pos: "adj.", meaning: "无逻辑的；不合理的", base: "logical", baseMeaning: "有逻辑的；合理的", ipa: "/ɪˈlɒdʒɪkl/", baseIpa: "/ˈlɒdʒɪkl/" },
-      { prefix: "un-", word: "uninterested", pos: "adj.", meaning: "不感兴趣的；漠不关心的", base: "interested", baseMeaning: "感兴趣的；有兴趣的", ipa: "/ʌnˈɪntrəstɪd/", baseIpa: "/ˈɪntrəstɪd/", example: "Girls are generally uninterested in these types of movies." },
-      { prefix: "un-", word: "unhappy", pos: "adj.", meaning: "不开心的；不快乐的；忧愁的", base: "happy", baseMeaning: "开心的；快乐的；幸福的", ipa: "/ʌnˈhæpi/", baseIpa: "/ˈhæpi/" },
-      { prefix: "un-", word: "unstable", pos: "adj.", meaning: "不稳定的；易变的", base: "stable", baseMeaning: "稳定的；稳固的", ipa: "/ʌnˈsteɪbl/", baseIpa: "/ˈsteɪbl/" },
-      { prefix: "un-", word: "uncomfortable", pos: "adj.", meaning: "不舒服的；不舒适的；尴尬的", base: "comfortable", baseMeaning: "舒服的；舒适的；安逸的", ipa: "/ʌnˈkʌmftəbl/", baseIpa: "/ˈkʌmftəbl/" },
-      { prefix: "un-", word: "unfair", pos: "adj.", meaning: "不公平的；不公正的", base: "fair", baseMeaning: "公平的；公正的；合理的", ipa: "/ˌʌnˈfeə/", baseIpa: "/feə/" },
-      { prefix: "un-", word: "unlucky", pos: "adj.", meaning: "不幸的；倒霉的", base: "lucky", baseMeaning: "幸运的；运气好的", ipa: "/ʌnˈlʌki/", baseIpa: "/ˈlʌki/" },
-      { prefix: "un-", word: "unable", pos: "adj.", meaning: "无能力的；不能的；无法的", base: "able", baseMeaning: "有能力的；能够的", ipa: "/ʌnˈeɪbl/", baseIpa: "/ˈeɪbl/" },
-      { prefix: "un-", word: "uneasy", pos: "adj.", meaning: "不安的；忧虑的；不自在的", base: "easy", baseMeaning: "安逸的；容易的；轻松的", ipa: "/ʌnˈiːzi/", baseIpa: "/ˈiːzi/" },
-      { prefix: "un-", word: "unnecessary", pos: "adj.", meaning: "不必要的；多余的", base: "necessary", baseMeaning: "必要的；必需的", ipa: "/ʌnˈnesəsəri/", baseIpa: "/ˈnesəsəri/" },
-      { prefix: "un-", word: "unhealthy", pos: "adj.", meaning: "不健康的；有害健康的", base: "healthy", baseMeaning: "健康的；有益健康的", ipa: "/ʌnˈhelθi/", baseIpa: "/ˈhelθi/" },
-      { prefix: "un-", word: "unknown", pos: "adj.", meaning: "未知的；不出名的；不详的", base: "known", baseMeaning: "已知的；出名的；众所周知的", ipa: "/ˌʌnˈnəʊn/", baseIpa: "/nəʊn/" },
-      { prefix: "un-", word: "unforgettable", pos: "adj.", meaning: "难忘的；无法忘记的", base: "forgettable", baseMeaning: "易忘的；不起眼的", ipa: "/ˌʌnfəˈɡetəbl/", baseIpa: "/fəˈɡetəbl/" },
-      { prefix: "un-", word: "uncertain", pos: "adj.", meaning: "不确定的；无把握的", base: "certain", baseMeaning: "确定的；肯定的；必然的", ipa: "/ʌnˈsɜːtn/", baseIpa: "/ˈsɜːtn/" },
-      { prefix: "un-", word: "unpaid", pos: "adj.", meaning: "未付款的；无报酬的", base: "paid", baseMeaning: "已付款的；有报酬的", ipa: "/ˌʌnˈpeɪd/", baseIpa: "/peɪd/" },
-      { prefix: "un-", word: "unimportant", pos: "adj.", meaning: "不重要的；无关紧要的", base: "important", baseMeaning: "重要的；重大的", ipa: "/ˌʌnɪmˈpɔːtnt/", baseIpa: "/ɪmˈpɔːtnt/" },
-      { prefix: "un-", word: "unclear", pos: "adj.", meaning: "不清楚的；含糊的", base: "clear", baseMeaning: "清楚的；清晰的；明白的", ipa: "/ˌʌnˈklɪə/", baseIpa: "/klɪə/" },
-      { prefix: "un-", word: "unlikely", pos: "adj.", meaning: "不太可能的；未必的", base: "likely", baseMeaning: "可能的；很可能的", ipa: "/ʌnˈlaɪkli/", baseIpa: "/ˈlaɪkli/" },
-      { prefix: "un-", word: "unavoidable", pos: "adj.", meaning: "不可避免的；必然的", base: "avoidable", baseMeaning: "可避免的", ipa: "/ˌʌnəˈvɔɪdəbl/", baseIpa: "/əˈvɔɪdəbl/" },
-      { prefix: "un-", word: "unkind", pos: "adj.", meaning: "不友善的；刻薄的", base: "kind", baseMeaning: "友善的；好心的；和蔼的", ipa: "/ʌnˈkaɪnd/", baseIpa: "/kaɪnd/" },
-      { prefix: "un-", word: "unlimited", pos: "adj.", meaning: "无限制的；无限的", base: "limited", baseMeaning: "有限制的；有限的", ipa: "/ʌnˈlɪmɪtɪd/", baseIpa: "/ˈlɪmɪtɪd/" },
-      { prefix: "un-", word: "unacceptable", pos: "adj.", meaning: "不可接受的；难以容忍的", base: "acceptable", baseMeaning: "可接受的；令人满意的", ipa: "/ˌʌnəkˈseptəbl/", baseIpa: "/əkˈseptəbl/" },
-      { prefix: "un-", word: "untidy", pos: "adj.", meaning: "不整洁的；凌乱的", base: "tidy", baseMeaning: "整洁的；整齐的", ipa: "/ʌnˈtaɪdi/", baseIpa: "/ˈtaɪdi/" },
-      { prefix: "un-", word: "unfriendly", pos: "adj.", meaning: "不友好的；冷淡的", base: "friendly", baseMeaning: "友好的；友善的", ipa: "/ʌnˈfrendli/", baseIpa: "/ˈfrendli/" },
-      { prefix: "un-", word: "unaffordable", pos: "adj.", meaning: "负担不起的；买不起的", base: "affordable", baseMeaning: "负担得起的；买得起的", ipa: "/ˌʌnəˈfɔːdəbl/", baseIpa: "/əˈfɔːdəbl/" },
-      { prefix: "un-", word: "uncrowded", pos: "adj.", meaning: "不挤的；人少的", base: "crowded", baseMeaning: "拥挤的；挤满人的", ipa: "/ʌnˈkraʊdɪd/", baseIpa: "/ˈkraʊdɪd/" },
-      { prefix: "un-", word: "unemployed", pos: "adj.", meaning: "失业的；待业的", base: "employed", baseMeaning: "就业的；受雇的", ipa: "/ˌʌnɪmˈplɔɪd/", baseIpa: "/ɪmˈplɔɪd/" },
-      { prefix: "un-", word: "unfortunate", pos: "adj.", meaning: "不幸的；令人遗憾的", base: "fortunate", baseMeaning: "幸运的；运气好的", ipa: "/ʌnˈfɔːtʃənət/", baseIpa: "/ˈfɔːtʃənət/" },
-      { prefix: "un-", word: "unsafe", pos: "adj.", meaning: "不安全的；危险的", base: "safe", baseMeaning: "安全的；无危险的", ipa: "/ʌnˈseɪf/", baseIpa: "/seɪf/" },
-      { prefix: "un-", word: "unfamiliar", pos: "adj.", meaning: "不熟悉的；陌生的", base: "familiar", baseMeaning: "熟悉的；常见的", ipa: "/ˌʌnfəˈmɪliə/", baseIpa: "/fəˈmɪliə/" },
-      { prefix: "un-", word: "unconscious", pos: "adj.", meaning: "无意识的；昏迷的；不省人事的", base: "conscious", baseMeaning: "有意识的；意识到的；清醒的", ipa: "/ʌnˈkɒnʃəs/", baseIpa: "/ˈkɒnʃəs/" },
-      { prefix: "un-", word: "unemployment", pos: "n.", meaning: "失业；失业率", base: "employment", baseMeaning: "就业；雇用；工作", ipa: "/ˌʌnɪmˈplɔɪmənt/", baseIpa: "/ɪmˈplɔɪmənt/", example: "Unemployment is likely to go on rising this year." },
-      { prefix: "un-", word: "unawareness", pos: "n.", meaning: "不知道；无意识；不觉察", base: "awareness", baseMeaning: "认识；意识；觉察", ipa: "/ˌʌnəˈweənəs/", baseIpa: "/əˈweənəs/" },
-      { prefix: "un-", word: "uncertainty", pos: "n.", meaning: "犹豫 / 不确定；不确定；犹豫；未知", base: "certainty", baseMeaning: "确实；确定性；必然", ipa: "/ʌnˈsɜːtnti/", baseIpa: "/ˈsɜːtnti/" },
-      { prefix: "un-", word: "unlock", pos: "v.", meaning: "开锁；解开；开启", base: "lock", baseMeaning: "锁住；锁上", ipa: "/ʌnˈlɒk/", baseIpa: "/lɒk/", example: "The divers hoped to unlock some of the secrets of the seabed." },
-      { prefix: "un-", word: "unload", pos: "v.", meaning: "卸载；卸货；卸下", base: "load", baseMeaning: "装载；加载；装货", ipa: "/ʌnˈləʊd/", baseIpa: "/ləʊd/" },
-      { prefix: "un-", word: "unfold", pos: "v.", meaning: "展开；打开；展现", base: "fold", baseMeaning: "折叠；对折", ipa: "/ʌnˈfəʊld/", baseIpa: "/fəʊld/" },
-      { prefix: "un-", word: "untie", pos: "v.", meaning: "打开结；解开；松开", base: "tie", baseMeaning: "打结；系上；绑", ipa: "/ʌnˈtaɪ/", baseIpa: "/taɪ/" },
-      { prefix: "dis-", word: "dishonest", pos: "adj.", meaning: "不诚实的；欺诈的", base: "honest", baseMeaning: "诚实的；正直的", ipa: "/dɪsˈɒnɪst/", baseIpa: "/ˈɒnɪst/", example: "Elderly people are easily cheated by dishonest salesmen." },
-      { prefix: "dis-", word: "disinterested", pos: "adj.", meaning: "公正的；无私的；不偏不倚的", base: "interested", baseMeaning: "感兴趣的；有兴趣的", ipa: "/dɪsˈɪntrəstɪd/", baseIpa: "/ˈɪntrəstɪd/", note: "注意：disinterested ≈ impartial，不是 uninterested" },
-      { prefix: "dis-", word: "disabled", pos: "adj.", meaning: "残疾的；有障碍的", base: "able", baseMeaning: "能够的；有能力的", ipa: "/dɪsˈeɪbld/", baseIpa: "/ˈeɪbl/" },
-      { prefix: "dis-", word: "disloyal", pos: "adj.", meaning: "不忠的；背叛的", base: "loyal", baseMeaning: "忠诚的；忠心的", ipa: "/dɪsˈlɔɪəl/", baseIpa: "/ˈlɔɪəl/" },
-      { prefix: "dis-", word: "disbelief", pos: "n.", meaning: "不信；怀疑；难以置信", base: "belief", baseMeaning: "相信；信念；信仰", ipa: "/ˌdɪsbɪˈliːf/", baseIpa: "/bɪˈliːf/", example: "He read the news in disbelief over and over again." },
-      { prefix: "dis-", word: "disability", pos: "n.", meaning: "残疾；障碍；无能", base: "ability", baseMeaning: "能力；才能", ipa: "/ˌdɪsəˈbɪləti/", baseIpa: "/əˈbɪləti/" },
-      { prefix: "dis-", word: "disadvantage", pos: "n.", meaning: "缺点；不利；劣势", base: "advantage", baseMeaning: "优点；优势；好处", ipa: "/ˌdɪsədˈvɑːntɪdʒ/", baseIpa: "/ədˈvɑːntɪdʒ/" },
-      { prefix: "dis-", word: "disorder", pos: "n.", meaning: "混乱；失调；紊乱", base: "order", baseMeaning: "顺序；秩序；命令", ipa: "/dɪsˈɔːdə/", baseIpa: "/ˈɔːdə/" },
-      { prefix: "dis-", word: "disapproval", pos: "n.", meaning: "反对；不赞成；非难", base: "approval", baseMeaning: "赞成；批准；认可", ipa: "/ˌdɪsəˈpruːvl/", baseIpa: "/əˈpruːvl/" },
-      { prefix: "dis-", word: "disagreement", pos: "n.", meaning: "分歧；不同意；争论", base: "agreement", baseMeaning: "同意；协议；一致", ipa: "/ˌdɪsəˈɡriːmənt/", baseIpa: "/əˈɡriːmənt/" },
-      { prefix: "dis-", word: "disappear", pos: "v.", meaning: "消失；不见；失踪", base: "appear", baseMeaning: "出现；显得；露面", ipa: "/ˌdɪsəˈpɪə/", baseIpa: "/əˈpɪə/", example: "The sun slowly disappeared behind the horizon." },
-      { prefix: "dis-", word: "disagree", pos: "v.", meaning: "不同意；有分歧", base: "agree", baseMeaning: "同意；赞成；达成一致", ipa: "/ˌdɪsəˈɡriː/", baseIpa: "/əˈɡriː/" },
-      { prefix: "dis-", word: "disapprove", pos: "v.", meaning: "反对；不赞成", base: "approve", baseMeaning: "赞成；批准；认可", ipa: "/ˌdɪsəˈpruːv/", baseIpa: "/əˈpruːv/" },
-      { prefix: "dis-", word: "disbelieve", pos: "v.", meaning: "不信；怀疑", base: "believe", baseMeaning: "相信；认为", ipa: "/ˌdɪsbɪˈliːv/", baseIpa: "/bɪˈliːv/" },
-      { prefix: "dis-", word: "dislike", pos: "v.", meaning: "不喜欢；厌恶", base: "like", baseMeaning: "喜欢；愿意", ipa: "/dɪsˈlaɪk/", baseIpa: "/laɪk/" },
-      { prefix: "dis-", word: "discover", pos: "v.", meaning: "发现；发觉", base: "cover", baseMeaning: "覆盖；遮盖；包括", ipa: "/dɪˈskʌvə/", baseIpa: "/ˈkʌvə/" },
-      { prefix: "dis-", word: "disarm", pos: "v.", meaning: "解除武装；缴械", base: "arm", baseMeaning: "武装；装备", ipa: "/dɪsˈɑːm/", baseIpa: "/ɑːm/" },
-      { prefix: "dis-", word: "disconnect", pos: "v.", meaning: "切断；断开；断开连接", base: "connect", baseMeaning: "连接；联系", ipa: "/ˌdɪskəˈnekt/", baseIpa: "/kəˈnekt/" },
-      { prefix: "dis-", word: "disprove", pos: "v.", meaning: "反驳；证明为假", base: "prove", baseMeaning: "证明；证实", ipa: "/ˌdɪsˈpruːv/", baseIpa: "/pruːv/" },
-      { prefix: "dis-", word: "disengage", pos: "v.", meaning: "脱离；松开；解脱", base: "engage", baseMeaning: "参与；从事；吸引", ipa: "/ˌdɪsɪnˈɡeɪdʒ/", baseIpa: "/ɪnˈɡeɪdʒ/" },
-      { prefix: "dis-", word: "disclaim", pos: "v.", meaning: "否认；放弃；免责声明", base: "claim", baseMeaning: "声称；主张；索赔", ipa: "/dɪsˈkleɪm/", baseIpa: "/kleɪm/" },
-      { prefix: "de-", word: "deforest", pos: "v.", meaning: "砍掉森林；毁林；伐林", base: "forest", baseMeaning: "森林；林地", ipa: "/ˌdiːˈfɒrɪst/", baseIpa: "/ˈfɒrɪst/", example: "Two thirds of the region has been deforested in the past decade." },
-      { prefix: "de-", word: "decode", pos: "v.", meaning: "破除密码；解码；破译", base: "code", baseMeaning: "密码；代码；编码", ipa: "/ˌdiːˈkəʊd/", baseIpa: "/kəʊd/" },
-      { prefix: "de-", word: "devalue", pos: "v.", meaning: "使贬值；降低价值", base: "value", baseMeaning: "价值；重视；数值", ipa: "/ˌdiːˈvæljuː/", baseIpa: "/ˈvæljuː/" },
-      { prefix: "de-", word: "deport", pos: "v.", meaning: "驱逐出境；放逐", base: "port", baseMeaning: "港口；端口", ipa: "/dɪˈpɔːt/", baseIpa: "/pɔːt/" },
-      { prefix: "de-", word: "defame", pos: "v.", meaning: "诽谤；中伤", base: "fame", baseMeaning: "名声；名望", ipa: "/dɪˈfeɪm/", baseIpa: "/feɪm/" },
-      { prefix: "de-", word: "deactivate", pos: "v.", meaning: "使无效；停用；关闭", base: "activate", baseMeaning: "激活；启动", ipa: "/ˌdiːˈæktɪveɪt/", baseIpa: "/ˈæktɪveɪt/" },
-      { prefix: "mis-", word: "misunderstand", pos: "v.", meaning: "误解；误会", base: "understand", baseMeaning: "理解；明白；懂", ipa: "/ˌmɪsʌndəˈstænd/", baseIpa: "/ˌʌndəˈstænd/", example: "Some of you may misunderstand what I'm asking." },
-      { prefix: "mis-", word: "misuse", pos: "v.", meaning: "误用；滥用", base: "use", baseMeaning: "使用；利用", ipa: "/ˌmɪsˈjuːz/", baseIpa: "/juːz/" },
-      { prefix: "mis-", word: "mismatch", pos: "v.", meaning: "误配；不匹配；错配", base: "match", baseMeaning: "匹配；相配；比赛", ipa: "/ˈmɪsmætʃ/", baseIpa: "/mætʃ/" },
-      { prefix: "mis-", word: "misspell", pos: "v.", meaning: "拼错；拼写错误", base: "spell", baseMeaning: "拼写；拼出", ipa: "/ˌmɪsˈspel/", baseIpa: "/spel/" },
-      { prefix: "mis-", word: "mislead", pos: "v.", meaning: "误导；欺骗", base: "lead", baseMeaning: "引导；带领；导致", ipa: "/ˌmɪsˈliːd/", baseIpa: "/liːd/" },
-      { prefix: "mis-", word: "misjudge", pos: "v.", meaning: "误判；判断错误", base: "judge", baseMeaning: "判断；审判；评判", ipa: "/ˌmɪsˈdʒʌdʒ/", baseIpa: "/dʒʌdʒ/" },
-    ];
+    const LESSONS = window.AFFIX_LESSONS || [];
+    const LESSON_KEY = "affix-lesson-v1";
+    let lessonId = localStorage.getItem(LESSON_KEY) || (LESSONS[0] && LESSONS[0].id) || "";
+    let WORDS = [];
+    let PREFIXES = ["all"];
+    let PREFIX_NOTE = {};
 
-    const PREFIXES = ["all", "in-", "im-", "ir-", "il-", "un-", "dis-", "de-", "mis-"];
-    const PREFIX_NOTE = {
-      "in-": "常置于形容词或名词前，表示否定或相反",
-      "im-": "常用于 p / m / b 开头的词根前",
-      "ir-": "常用于 r 开头的词根前",
-      "il-": "常用于 l 开头的词根前",
-      "un-": "可用于形容词、名词、动词",
-      "dis-": "否定或相反；注意 disinterested ≠ uninterested",
-      "de-": "常置于动词前，表示去除或否定",
-      "mis-": "常置于动词前，表示错误",
-    };
+    function lessonById(id) {
+      return LESSONS.find((l) => l.id === id) || LESSONS[0] || { id: "", title: "词缀课", blurb: "", motto: "", groups: [] };
+    }
 
-    const STORE_KEY = "neg-affix-known-v1";
+    function rebuildWords() {
+      const lesson = lessonById(lessonId);
+      const built = [];
+      PREFIX_NOTE = {};
+      const seen = [];
+      for (const g of lesson.groups || []) {
+        if (!seen.includes(g.affix)) seen.push(g.affix);
+        PREFIX_NOTE[g.affix] = [g.memory, g.note].filter(Boolean).join(" · ");
+        for (const w of g.words) {
+          built.push({
+            prefix: g.affix,
+            kind: lesson.kind || "prefix",
+            mark: w.mark || g.mark || "",
+            memory: g.memory || "",
+            pos: w.pos || "",
+            word: w.word,
+            meaning: w.meaning || "",
+            ipa: w.ipa || "",
+            base: w.base || "",
+            basePos: w.basePos || w.pos || "",
+            baseMeaning: w.baseMeaning || "",
+            baseIpa: w.baseIpa || "",
+            example: w.example || "",
+            note: w.note || "",
+          });
+        }
+      }
+      WORDS = built;
+      PREFIXES = ["all", ...seen];
+    }
+
+    const STORE_KEY = "affix-known-v2";
     const HIDE_KEY = "neg-affix-hide-en-v1";
+    const DAY_KEY = "affix-plan-day-v2";
+    const DONE_KEY = "affix-plan-done-v2";
+    const PLAN_ORDER = ["neg1", "neg2", "mean1", "mean2", "mean3", "mean4", "pos", "verb", "noun", "adj"];
+    const PLAN_PHASE = {
+      neg1: { week: 1, name: "第1周 · 否定前缀", tip: "先记「不」。看词根开头字母选 in / im / ir / il。" },
+      neg2: { week: 1, name: "第1周 · 否定前缀", tip: "un 不；dis 反过来；de 去掉；mis 做错。" },
+      mean1: { week: 2, name: "第2周 · 意义前缀（时空）", tip: "pre 事先，pro 向前，ex 出去，in 往里。" },
+      mean2: { week: 2, name: "第2周 · 意义前缀（时空）", tip: "fore 前，post 后；super 上，sub 下。" },
+      mean3: { week: 3, name: "第3周 · 意义前缀（关系）", tip: "re 再/反，co 一起，trans 转移，inter 之间。" },
+      mean4: { week: 3, name: "第3周 · 意义前缀（关系）", tip: "uni 一，auto 自动，mini 小，anti 反。数字另记。" },
+      pos: { week: 4, name: "第4周 · 改词性", tip: "前缀把词变成动词或形容词：en / be / a- / out。" },
+      verb: { week: 4, name: "第4周 · 改词性", tip: "后缀变动词：-en 变，-ify / -ize 使…化，-ate 做。" },
+      noun: { week: 5, name: "第5周 · 名词后缀", tip: "动词加 -ment / -tion；形容词加 -ness / -ty。" },
+      adj: { week: 6, name: "第6周 · 形副后缀", tip: "-ful 有，-less 没有；-able 可以；-ly 变副词。" },
+    };
+    const DAY_SIZE = 15;
     let audioEl = null;
     let speakToken = 0;
+    let PLAN_DAYS = [];
 
     const state = {
-      mode: "browse",
+      mode: "plan",
       prefix: "all",
+      dayWords: null,
       hideEn: localStorage.getItem(HIDE_KEY) === "1",
       known: loadKnown(),
+      planDay: Number(localStorage.getItem(DAY_KEY) || 1),
+      planDone: loadPlanDone(),
       flash: { queue: [], index: 0, flipped: false },
       quiz: { queue: [], index: 0, answered: false, choices: [], score: 0, picked: null },
       spell: { queue: [], index: 0, answered: false, correct: false, input: "", score: 0, hint: false },
     };
 
+    function loadPlanDone() {
+      try {
+        const raw = localStorage.getItem(DONE_KEY);
+        return raw ? new Set(JSON.parse(raw)) : new Set();
+      } catch {
+        return new Set();
+      }
+    }
+
+    function savePlanDone() {
+      localStorage.setItem(DONE_KEY, JSON.stringify([...state.planDone]));
+    }
+
+    function packEven(items, size) {
+      const list = items || [];
+      if (!list.length) return [];
+      const n = list.length;
+      const daysNeeded = Math.max(1, Math.ceil(n / size));
+      const base = Math.floor(n / daysNeeded);
+      let extra = n % daysNeeded;
+      const chunks = [];
+      let i = 0;
+      for (let d = 0; d < daysNeeded; d++) {
+        const take = base + (extra > 0 ? 1 : 0);
+        if (extra > 0) extra -= 1;
+        chunks.push(list.slice(i, i + take));
+        i += take;
+      }
+      return chunks;
+    }
+
+    function buildPlanDays() {
+      const byWeek = new Map();
+      for (const id of PLAN_ORDER) {
+        const lesson = LESSONS.find((l) => l.id === id);
+        if (!lesson) continue;
+        const phase = PLAN_PHASE[id] || { week: 1, name: lesson.title, tip: lesson.motto || "" };
+        if (!byWeek.has(phase.week)) {
+          byWeek.set(phase.week, {
+            week: phase.week,
+            weekName: phase.name,
+            weekTip: phase.tip,
+            items: [],
+          });
+        }
+        const bucket = byWeek.get(phase.week);
+        for (const g of lesson.groups || []) {
+          for (const w of g.words || []) {
+            bucket.items.push({
+              lessonId: id,
+              lessonShort: lesson.short,
+              affix: g.affix,
+              memory: g.memory || "",
+              note: g.note || "",
+              word: w.word,
+            });
+          }
+        }
+      }
+
+      const days = [];
+      let day = 0;
+      for (const week of [...byWeek.values()].sort((a, b) => a.week - b.week)) {
+        const chunks = packEven(week.items, DAY_SIZE);
+        chunks.forEach((slice) => {
+          day += 1;
+          const affixes = [...new Set(slice.map((x) => x.affix))];
+          const lessons = [...new Set(slice.map((x) => x.lessonId))];
+          const shorts = [...new Set(slice.map((x) => x.lessonShort))];
+          const memories = [...new Set(slice.map((x) => x.memory).filter(Boolean))];
+          days.push({
+            day,
+            week: week.week,
+            weekName: week.weekName,
+            weekTip: week.weekTip,
+            lessonId: lessons[0],
+            lessonIds: lessons,
+            lessonShort: shorts.join(" / "),
+            affix: affixes.length === 1 ? affixes[0] : "all",
+            affixes,
+            memory: memories[0] || "",
+            note: "",
+            words: slice.map((x) => x.word),
+            count: slice.length,
+            title: affixes.join(" · "),
+          });
+        });
+      }
+      return days;
+    }
+
+    PLAN_DAYS = buildPlanDays();
+    if (!state.planDay || state.planDay < 1 || state.planDay > PLAN_DAYS.length) state.planDay = 1;
+
+    function kid(word) {
+      return lessonId + "|" + word;
+    }
+
     function loadKnown() {
       try {
         const raw = localStorage.getItem(STORE_KEY);
-        return raw ? new Set(JSON.parse(raw)) : new Set();
+        if (raw) return new Set(JSON.parse(raw));
+        const old = localStorage.getItem("neg-affix-known-v1");
+        const set = new Set();
+        if (old) {
+          for (const w of JSON.parse(old)) {
+            set.add("neg1|" + w);
+            set.add("neg2|" + w);
+          }
+        }
+        return set;
       } catch {
         return new Set();
       }
@@ -1091,10 +1307,168 @@
       localStorage.setItem(STORE_KEY, JSON.stringify([...state.known]));
     }
 
+    function applyLesson(id) {
+      const lesson = lessonById(id);
+      lessonId = lesson.id;
+      localStorage.setItem(LESSON_KEY, lessonId);
+      rebuildWords();
+      state.prefix = "all";
+      clearDayFilter();
+      state.flash.queue = [];
+      state.quiz.queue = [];
+      state.spell.queue = [];
+      const h1 = document.querySelector(".brand h1");
+      const sub = document.querySelector(".brand p");
+      if (h1) h1.textContent = lesson.title || "词缀课";
+      if (sub) sub.textContent = lesson.blurb || "";
+    }
+
+    function renderLessons() {
+      const el = document.getElementById("lessonBar");
+      if (!el) return;
+      el.innerHTML = LESSONS.map((l) =>
+        `<button type="button" class="lesson-chip ${l.id === lessonId ? "active" : ""}" data-lesson="${l.id}">${l.short}</button>`
+      ).join("");
+    }
+
     function filteredPairs() {
-      return state.prefix === "all"
+      let list = state.prefix === "all"
         ? WORDS.slice()
         : WORDS.filter((w) => w.prefix === state.prefix);
+      if (state.dayWords && state.dayWords.length) {
+        const set = new Set(state.dayWords);
+        list = list.filter((w) => set.has(w.word));
+      }
+      return list;
+    }
+
+    function clearDayFilter() {
+      state.dayWords = null;
+    }
+
+    function openPlanDay(dayNum, mode) {
+      const day = PLAN_DAYS.find((d) => d.day === dayNum);
+      if (!day) return;
+      state.planDay = day.day;
+      localStorage.setItem(DAY_KEY, String(day.day));
+      // 一天可能跨多个词缀：整课加载，再用今日词表过滤
+      applyLesson(day.lessonId);
+      if (day.lessonIds && day.lessonIds.length > 1) {
+        // 合并当天涉及的各课单词，保证过滤能命中
+        const merged = [];
+        const note = {};
+        const seen = [];
+        for (const id of day.lessonIds) {
+          const lesson = LESSONS.find((l) => l.id === id);
+          if (!lesson) continue;
+          for (const g of lesson.groups || []) {
+            if (!seen.includes(g.affix)) seen.push(g.affix);
+            note[g.affix] = [g.memory, g.note].filter(Boolean).join(" · ");
+            for (const w of g.words || []) {
+              merged.push({
+                prefix: g.affix,
+                kind: lesson.kind || "prefix",
+                mark: w.mark || g.mark || "",
+                memory: g.memory || "",
+                pos: w.pos || "",
+                word: w.word,
+                meaning: w.meaning || "",
+                ipa: w.ipa || "",
+                base: w.base || "",
+                basePos: w.basePos || w.pos || "",
+                baseMeaning: w.baseMeaning || "",
+                baseIpa: w.baseIpa || "",
+                example: w.example || "",
+                note: w.note || "",
+              });
+            }
+          }
+        }
+        WORDS = merged;
+        PREFIXES = ["all", ...seen];
+        PREFIX_NOTE = note;
+        lessonId = day.lessonIds[0];
+      }
+      state.prefix = "all";
+      state.dayWords = day.words.slice();
+      state.mode = mode || "flash";
+      state.flash.queue = [];
+      state.quiz.queue = [];
+      state.spell.queue = [];
+      document.querySelectorAll(".modes button").forEach((b) => {
+        b.classList.toggle("active", b.dataset.mode === state.mode);
+      });
+      const h1 = document.querySelector(".brand h1");
+      const sub = document.querySelector(".brand p");
+      if (h1) h1.textContent = `第 ${day.day} 天`;
+      if (sub) sub.textContent = `${day.title} · ${day.count} 词`;
+      renderLessons();
+      renderFilters();
+      render();
+    }
+
+    function markDayDone(dayNum) {
+      state.planDone.add(dayNum);
+      savePlanDone();
+      if (dayNum === state.planDay && dayNum < PLAN_DAYS.length) {
+        state.planDay = dayNum + 1;
+        localStorage.setItem(DAY_KEY, String(state.planDay));
+      }
+      render();
+    }
+
+    function renderPlan() {
+      const totalDays = PLAN_DAYS.length;
+      const doneCount = PLAN_DAYS.filter((d) => state.planDone.has(d.day)).length;
+      const today = PLAN_DAYS.find((d) => d.day === state.planDay) || PLAN_DAYS[0];
+      const weeks = [];
+      for (const d of PLAN_DAYS) {
+        let w = weeks.find((x) => x.week === d.week);
+        if (!w) {
+          w = { week: d.week, name: d.weekName, tip: d.weekTip, days: [] };
+          weeks.push(w);
+        }
+        w.days.push(d);
+      }
+
+      const intro = `
+        <div class="plan-intro">
+          <strong>完整词性词缀 · ${totalDays} 天记忆计划</strong><br>
+          顺序：否定 → 意义 → 改词性 → 名词后缀 → 形副后缀。每天大约 <strong>${DAY_SIZE}</strong> 个词，先看口诀，再闪卡，最后拼写。<br>
+          今天是第 <strong>${today ? today.day : 1}</strong> 天 · 已完成 ${doneCount}/${totalDays} 天
+        </div>`;
+
+      return intro + weeks.map((week) => {
+        const weekDone = week.days.filter((d) => state.planDone.has(d.day)).length;
+        return `
+          <section class="plan-week">
+            <div class="plan-week-head">
+              <h3>${esc(week.name)}</h3>
+              <span>${weekDone}/${week.days.length} 天 · ${esc(week.tip)}</span>
+            </div>
+            ${week.days.map((d) => {
+              const ids = d.lessonIds || [d.lessonId];
+              const known = d.words.filter((w) => ids.some((id) => state.known.has(id + "|" + w))).length;
+              const isDone = state.planDone.has(d.day);
+              const isToday = d.day === state.planDay;
+              return `
+                <div class="plan-day ${isDone ? "done" : ""} ${isToday ? "today" : ""}">
+                  <div class="plan-day-num">D${d.day}</div>
+                  <div>
+                    <div class="plan-day-title">${d.count} 词 · ${esc(d.title)}</div>
+                    <div class="plan-day-meta">${esc(d.lessonShort)}${d.memory ? " · " + esc(d.memory) : ""} · 已掌握 ${known}/${d.count}</div>
+                  </div>
+                  <div class="plan-day-actions">
+                    <button type="button" class="btn ghost" data-plan-open="${d.day}" data-plan-mode="browse">看词</button>
+                    <button type="button" class="btn primary" data-plan-open="${d.day}" data-plan-mode="flash">闪卡</button>
+                    ${isDone
+                      ? `<button type="button" class="btn ok" data-plan-undone="${d.day}">已完成</button>`
+                      : `<button type="button" class="btn ok" data-plan-done="${d.day}">打卡</button>`}
+                  </div>
+                </div>`;
+            }).join("")}
+          </section>`;
+      }).join("");
     }
 
     // 闪卡 / 测验 / 拼写：每个英文词独立，不再成对出题
@@ -1108,27 +1482,34 @@
           }
           if (!ex.note && item.note) ex.note = item.note;
           if (!ex.example && item.example) ex.example = item.example;
+          if (!ex.memory && item.memory) ex.memory = item.memory;
+          if (!ex.mark && item.mark) ex.mark = item.mark;
+          if (!ex.kind && item.kind) ex.kind = item.kind;
           return;
         }
         map.set(item.word, item);
       };
 
       for (const p of pairs) {
-        add({
-          word: p.base,
-          meaning: p.baseMeaning,
-          ipa: p.baseIpa || "",
-          pos: p.pos,
-          prefix: p.prefix,
-          role: "base",
-          related: [{
-            word: p.word,
-            meaning: p.meaning,
-            ipa: p.ipa || "",
-            pos: p.pos,
-            label: `否定形式 ${p.prefix}`,
-          }],
-        });
+        if (p.base) {
+          add({
+            word: p.base,
+            meaning: p.baseMeaning,
+            ipa: p.baseIpa || "",
+            pos: p.basePos || p.pos,
+            prefix: p.prefix,
+            role: "base",
+            kind: p.kind,
+            memory: p.memory,
+            related: [{
+              word: p.word,
+              meaning: p.meaning,
+              ipa: p.ipa || "",
+              pos: p.pos,
+              label: p.kind === "suffix" ? `后缀 ${p.prefix}` : `派生 ${p.prefix}`,
+            }],
+          });
+        }
         add({
           word: p.word,
           meaning: p.meaning,
@@ -1136,15 +1517,18 @@
           pos: p.pos,
           prefix: p.prefix,
           role: "affixed",
+          kind: p.kind,
+          mark: p.mark,
+          memory: p.memory,
           note: p.note,
           example: p.example,
-          related: [{
+          related: p.base ? [{
             word: p.base,
             meaning: p.baseMeaning,
             ipa: p.baseIpa || "",
-            pos: p.pos,
+            pos: p.basePos || p.pos,
             label: "原词",
-          }],
+          }] : [],
         });
       }
       return [...map.values()];
@@ -1189,21 +1573,12 @@
       audioEl.play().catch(clearPlaying);
     }
 
-    function updateStats() {
-      const pairs = filteredPairs();
-      const flat = flatItems(pairs);
-      const known = flat.filter((w) => state.known.has(w.word)).length;
-      const allFlat = flatItems(WORDS).length;
-      document.getElementById("stats").textContent =
-        `已掌握 ${known}/${flat.length} · 单词 ${allFlat}`;
-    }
-
     function renderFilters() {
       const el = document.getElementById("filters");
       el.innerHTML = PREFIXES.map((p) => {
         const pairs = p === "all" ? WORDS : WORDS.filter((w) => w.prefix === p);
         const count = flatItems(pairs).length;
-        const label = p === "all" ? `全部 ${count}` : `${p}${count}`;
+        const label = p === "all" ? `全部 ${count}` : `${p} ${count}`;
         return `<button type="button" class="chip ${state.prefix === p ? "active" : ""}" data-prefix="${p}">${label}</button>`;
       }).join("");
     }
@@ -1218,12 +1593,35 @@
       btn.textContent = state.hideEn ? "显示英文" : "只看中文";
     }
 
+    function syncShell() {
+      const shell = document.querySelector(".shell");
+      if (shell) shell.classList.toggle("plan-mode", state.mode === "plan");
+    }
+
+    function updateStats() {
+      if (state.mode === "plan") {
+        const done = PLAN_DAYS.filter((d) => state.planDone.has(d.day)).length;
+        document.getElementById("stats").textContent =
+          `计划 ${done}/${PLAN_DAYS.length} 天 · 词 ${PLAN_DAYS.reduce((n, d) => n + d.count, 0)}`;
+        return;
+      }
+      const pairs = filteredPairs();
+      const flat = flatItems(pairs);
+      const known = flat.filter((w) => state.known.has(kid(w.word))).length;
+      const allFlat = flatItems(WORDS).length;
+      const dayTag = state.dayWords ? ` · 今日${state.dayWords.length}` : "";
+      document.getElementById("stats").textContent =
+        `已掌握 ${known}/${flat.length} · 单词 ${allFlat}${dayTag}`;
+    }
+
     function render() {
       updateStats();
       syncHideBtn();
+      syncShell();
       const main = document.getElementById("main");
       main.classList.toggle("hide-en", state.mode === "browse" && state.hideEn);
-      if (state.mode === "browse") main.innerHTML = renderBrowse();
+      if (state.mode === "plan") main.innerHTML = renderPlan();
+      else if (state.mode === "browse") main.innerHTML = renderBrowse();
       else if (state.mode === "flash") main.innerHTML = renderFlash();
       else if (state.mode === "quiz") main.innerHTML = renderQuiz();
       else main.innerHTML = renderSpell();
@@ -1263,50 +1661,91 @@
         </div>`;
     }
 
+    function esc(s) {
+      return String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    }
+
+    function paint(word, mark, kind) {
+      const w = String(word || "");
+      const m = String(mark || "").toLowerCase();
+      if (!w || !m) return esc(w);
+      const low = w.toLowerCase();
+      if (kind === "suffix") {
+        if (low.endsWith(m)) {
+          const i = w.length - m.length;
+          return `${esc(w.slice(0, i))}<span class="aff">${esc(w.slice(i))}</span>`;
+        }
+      } else if (low.startsWith(m)) {
+        return `<span class="aff">${esc(w.slice(0, m.length))}</span>${esc(w.slice(m.length))}`;
+      }
+      return esc(w);
+    }
+
+    function showEn(item) {
+      if (!item) return "";
+      if (item.role === "base") return esc(item.word);
+      return paint(item.word, item.mark, item.kind);
+    }
+
+    function formula(w) {
+      if (!w.base) return "";
+      return w.kind === "suffix" ? `${w.base} + ${w.prefix}` : `${w.prefix} + ${w.base}`;
+    }
+
     function renderBrowse() {
       const list = filteredPairs();
       if (!list.length) return `<div class="empty">这个词缀下没有词。</div>`;
+      const lesson = lessonById(lessonId);
+      const motto = lesson.motto ? `<div class="motto">${esc(lesson.motto)}</div>` : "";
 
       const banner = state.hideEn
-        ? `<div class="lesson-banner">已隐藏英文，只显示中文。点卡片可临时查看英文答案。</div>`
+        ? `<div class="lesson-banner">已隐藏英文，只显示中文。点卡片可临时查看英文。</div>`
         : state.prefix === "all"
-        ? `<div class="lesson-banner">浏览仍按讲义成对展示。闪卡 / 测验 / 拼写按<strong>单个单词</strong>练习。</div>`
-        : `<div class="lesson-banner"><strong>${state.prefix}</strong> · ${PREFIX_NOTE[state.prefix] || ""}</div>`;
+        ? `<div class="lesson-banner">先看口诀。点上面的词缀只背一组。闪卡、测验、拼写按<strong>单个单词</strong>练。</div>`
+        : `<div class="lesson-banner"><strong>${esc(state.prefix)}</strong> · ${esc(PREFIX_NOTE[state.prefix] || "")}</div>`;
 
       const groups = {};
       for (const w of list) (groups[w.prefix] ||= []).push(w);
 
-      return banner + Object.entries(groups).map(([prefix, words]) => `
+      return motto + banner + Object.entries(groups).map(([prefix, words]) => `
         <section class="group">
           <div class="group-head">
-            <h2>${prefix}</h2>
-            <span>${words.length} 组</span>
+            <h2>${esc(prefix)}</h2>
+            <span class="group-memory">${esc(words[0].memory || "")}</span>
+            <span>${words.length} ${words.every((w) => w.base) ? "组" : "个"}</span>
           </div>
           <div class="pair-list">
-            ${words.map((w) => `
-              <article class="pair ${state.known.has(w.word) ? "known" : ""}">
+            ${words.map((w) => {
+              const known = state.known.has(kid(w.word));
+              const base = w.base ? `
+                <div class="side">
+                  <div class="en">${esc(w.base)}</div>
+                  <div class="meta-row">${speakBtn(w.base)} <span class="pos-badge">${esc(w.basePos || w.pos)}</span></div>
+                  <div class="ipa">${esc(w.baseIpa || "")}</div>
+                  <div class="zh">${zhText(w.baseMeaning)}</div>
+                </div>
+                <div class="arrow">→</div>` : "";
+              return `
+              <article class="pair ${w.base ? "" : "solo"} ${known ? "known" : ""}">
                 <div class="pair-row">
+                  ${base}
                   <div class="side">
-                    <div class="en">${w.base}</div>
-                    <div class="meta-row">${speakBtn(w.base)} <span class="pos-badge">${w.pos}</span></div>
-                    <div class="ipa">${w.baseIpa || ""}</div>
-                    <div class="zh">${zhText(w.baseMeaning)}</div>
-                  </div>
-                  <div class="arrow">→</div>
-                  <div class="side">
-                    <div class="en">${w.word}</div>
-                    <div class="meta-row">${speakBtn(w.word)} <span class="pos-badge">${w.pos}</span></div>
-                    <div class="ipa">${w.ipa || ""}</div>
+                    <div class="en">${paint(w.word, w.mark, w.kind)}</div>
+                    ${formula(w) ? `<div class="formula">${esc(formula(w))}</div>` : ""}
+                    <div class="meta-row">${speakBtn(w.word)} <span class="pos-badge">${esc(w.pos)}</span></div>
+                    <div class="ipa">${esc(w.ipa || "")}</div>
                     <div class="zh">${zhText(w.meaning)}</div>
                   </div>
                 </div>
+                ${w.note ? `<div class="note-line">${esc(w.note)}</div>` : ""}
+                ${w.example ? `<div class="example-line">${esc(w.example)}</div>` : ""}
                 <div class="pair-actions">
-                  <button type="button" class="mark-btn" data-toggle="${w.word}">
-                    ${state.known.has(w.word) ? "取消掌握" : "标记掌握"}
+                  <button type="button" class="mark-btn" data-toggle="${esc(w.word)}">
+                    ${known ? "取消掌握" : "标记掌握"}
                   </button>
                 </div>
-              </article>
-            `).join("")}
+              </article>`;
+            }).join("")}
           </div>
         </section>
       `).join("");
@@ -1336,7 +1775,7 @@
 
       const w = q[state.flash.index];
       const pct = Math.round((state.flash.index / q.length) * 100);
-      const roleLabel = w.role === "base" ? "原词" : `否定 ${w.prefix}`;
+      const roleLabel = w.role === "base" ? "原词" : w.prefix;
 
       return `
         <div class="study-wrap">
@@ -1348,13 +1787,14 @@
           <div class="flash-panel ${state.flash.flipped ? "open" : ""}" id="flash-card" role="button" tabindex="0" aria-expanded="${state.flash.flipped ? "true" : "false"}" aria-label="查看详情和变形">
             <div class="flash-main">
               <div class="tag">${roleLabel} · ${w.pos}</div>
-              <div class="word">${w.word}</div>
+              <div class="word">${showEn(w)}</div>
               <div class="flash-ipa">${w.ipa || ""}</div>
               ${!state.flash.flipped ? `<div class="hint-tap">点开看详情和变形</div>` : ""}
             </div>
             ${state.flash.flipped ? `
               <div class="flash-detail">
                 <div class="meaning">${zhText(w.meaning)}</div>
+                ${w.memory ? `<div class="example">${esc(w.memory)}</div>` : ""}
                 <div class="detail-box">
                   <div class="row"><span class="k">词性</span><span class="v">${w.pos}</span></div>
                   <div class="row"><span class="k">音标</span><span class="v">${w.ipa || "—"}</span></div>
@@ -1406,7 +1846,7 @@
 
       const w = q[state.quiz.index];
       const pct = Math.round((state.quiz.index / q.length) * 100);
-      const roleLabel = w.role === "base" ? "原词" : `否定 ${w.prefix}`;
+      const roleLabel = w.role === "base" ? "原词" : w.prefix;
 
       return `
         <div class="study-wrap">
@@ -1428,7 +1868,7 @@
               }
               return `
                 <button type="button" class="${cls}" data-pick="${c.word}" ${state.quiz.answered ? "disabled" : ""}>
-                  <span>${c.word} <small style="color:var(--muted);font-weight:500">${c.pos}</small></span>
+                  <span>${showEn(c)} <small style="color:var(--muted);font-weight:500">${c.pos}</small></span>
                   <span class="choice-speak" data-speak="${c.word}" data-stop>🔊</span>
                 </button>`;
             }).join("")}
@@ -1486,7 +1926,7 @@
         : state.spell.correct
         ? "ok"
         : "bad";
-      const roleLabel = w.role === "base" ? "原词" : `否定 ${w.prefix}`;
+      const roleLabel = w.role === "base" ? "原词" : w.prefix;
 
       return `
         <div class="study-wrap">
@@ -1550,9 +1990,9 @@
       state.spell.correct = normSpell(typed) === normSpell(w.word);
       if (state.spell.correct) {
         state.spell.score += 1;
-        state.known.add(w.word);
+        state.known.add(kid(w.word));
       } else {
-        state.known.delete(w.word);
+        state.known.delete(kid(w.word));
       }
       saveKnown();
       speak(w.word);
@@ -1595,9 +2035,25 @@
       if (!btn) return;
       state.mode = btn.dataset.mode;
       document.querySelectorAll(".modes button").forEach((b) => b.classList.toggle("active", b === btn));
+      if (state.mode === "plan") {
+        clearDayFilter();
+        const h1 = document.querySelector(".brand h1");
+        const sub = document.querySelector(".brand p");
+        if (h1) h1.textContent = "词缀课";
+        if (sub) sub.textContent = "完整词性词缀 · 按计划背单词";
+      }
       state.flash.queue = [];
       state.quiz.queue = [];
       state.spell.queue = [];
+      render();
+    });
+
+    document.getElementById("lessonBar").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-lesson]");
+      if (!btn) return;
+      applyLesson(btn.dataset.lesson);
+      renderLessons();
+      renderFilters();
       render();
     });
 
@@ -1605,6 +2061,7 @@
       const btn = e.target.closest("button[data-prefix]");
       if (!btn) return;
       state.prefix = btn.dataset.prefix;
+      clearDayFilter();
       state.flash.queue = [];
       state.quiz.queue = [];
       state.spell.queue = [];
@@ -1613,6 +2070,24 @@
     });
 
     document.getElementById("main").addEventListener("click", (e) => {
+      const planOpen = e.target.closest("[data-plan-open]");
+      if (planOpen) {
+        openPlanDay(Number(planOpen.dataset.planOpen), planOpen.dataset.planMode || "flash");
+        return;
+      }
+      const planDone = e.target.closest("[data-plan-done]");
+      if (planDone) {
+        markDayDone(Number(planDone.dataset.planDone));
+        return;
+      }
+      const planUndone = e.target.closest("[data-plan-undone]");
+      if (planUndone) {
+        state.planDone.delete(Number(planUndone.dataset.planUndone));
+        savePlanDone();
+        render();
+        return;
+      }
+
       const speakEl = e.target.closest("[data-speak]");
       if (speakEl) {
         e.preventDefault();
@@ -1627,8 +2102,8 @@
       const toggle = e.target.closest("[data-toggle]");
       if (toggle) {
         const word = toggle.dataset.toggle;
-        if (state.known.has(word)) state.known.delete(word);
-        else state.known.add(word);
+        if (state.known.has(kid(word))) state.known.delete(kid(word));
+        else state.known.add(kid(word));
         saveKnown();
         render();
         return;
@@ -1661,7 +2136,7 @@
         const q = state.flash.queue;
         const cur = q[state.flash.index];
         if (cur) {
-          state.known.delete(cur.word);
+          state.known.delete(kid(cur.word));
           saveKnown();
           q.push(cur);
         }
@@ -1674,7 +2149,7 @@
       if (e.target.closest("[data-flash-know]")) {
         const cur = state.flash.queue[state.flash.index];
         if (cur) {
-          state.known.add(cur.word);
+          state.known.add(kid(cur.word));
           saveKnown();
         }
         state.flash.index += 1;
@@ -1690,9 +2165,9 @@
         state.quiz.answered = true;
         if (state.quiz.picked === w.word) {
           state.quiz.score += 1;
-          state.known.add(w.word);
+          state.known.add(kid(w.word));
         } else {
-          state.known.delete(w.word);
+          state.known.delete(kid(w.word));
         }
         saveKnown();
         speak(w.word);
@@ -1753,6 +2228,14 @@
       state.spell.input = e.target.value;
     });
 
+    applyLesson(lessonId);
+    if (state.mode === "plan") {
+      const h1 = document.querySelector(".brand h1");
+      const sub = document.querySelector(".brand p");
+      if (h1) h1.textContent = "词缀课";
+      if (sub) sub.textContent = "完整词性词缀 · 按计划背单词";
+    }
+    renderLessons();
     renderFilters();
     render();
   </script>

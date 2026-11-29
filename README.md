@@ -5,7 +5,7 @@
 **https://yu556.github.io/English/**
 
 - [音标课](https://yu556.github.io/English/) · `index.html`
-- [否定前缀背单词](https://yu556.github.io/English/affixes.html) · `affixes.html`
+- [词缀课](https://yu556.github.io/English/affixes.html) · `affixes.html`（完整词性词缀 · 6 周记忆计划）
 
 > `https://github.com/yu556/English` 是代码仓库页面；学习界面请用上面的 `github.io` 链接。
 
