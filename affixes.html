@@ -258,6 +258,12 @@
       color: #c2410c;
     }
 
+    .hide-btn.en-only.active {
+      background: #ecfeff;
+      border-color: #67e8f9;
+      color: #0e7490;
+    }
+
     .filters {
       display: flex;
       flex-wrap: nowrap;
@@ -615,6 +621,353 @@
         display: none !important;
       }
     }
+
+    /* 只看纯英文 */
+    .main.hide-zh .pair .zh,
+    .main.hide-zh .pair .note-line {
+      display: none !important;
+    }
+
+    .main.hide-zh .pair {
+      cursor: pointer;
+    }
+
+    .main.hide-zh .pair.revealed .zh,
+    .main.hide-zh .pair.revealed .note-line {
+      display: block !important;
+    }
+
+    .main.hide-zh .pair.revealed .zh {
+      margin-top: 6px;
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .review-block {
+      margin-top: 22px;
+      border: 1px solid #99f6e4;
+      border-radius: 18px;
+      background: linear-gradient(180deg, #f0fdfa 0%, #fffdf9 55%);
+      padding: 16px;
+    }
+
+    .review-head {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 12px;
+      align-items: baseline;
+      margin-bottom: 12px;
+    }
+
+    .review-head h3 {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 1.15rem;
+      color: #115e59;
+    }
+
+    .review-head .review-tip {
+      color: var(--muted);
+      font-size: 0.82rem;
+      line-height: 1.4;
+    }
+
+    .review-list {
+      display: grid;
+      gap: 8px;
+    }
+
+    .review-line {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+
+    .review-line.is-head {
+      background: transparent;
+      border: none;
+      padding: 6px 2px 2px;
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    .review-line.is-affix {
+      background: #f0fdfa;
+      border-color: #99f6e4;
+      color: #115e59;
+      font-family: "IBM Plex Mono", monospace;
+      font-weight: 600;
+      font-size: 0.88rem;
+    }
+
+    .review-en-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .review-sent {
+      flex: 1;
+      min-width: 0;
+      line-height: 1.7;
+      font-size: 0.95rem;
+      color: var(--ink);
+      word-break: break-word;
+    }
+
+    .review-eye {
+      flex: 0 0 auto;
+      width: 34px;
+      height: 34px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: #fff;
+      cursor: pointer;
+      font-size: 0.95rem;
+      line-height: 1;
+      color: var(--muted);
+    }
+
+    .review-eye[aria-pressed="true"] {
+      background: #ecfeff;
+      border-color: #67e8f9;
+      color: #0e7490;
+    }
+
+    .review-zh-line {
+      display: none;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed #e7e5e4;
+      color: #57534e;
+      font-size: 0.9rem;
+      line-height: 1.55;
+    }
+
+    .review-line.open .review-zh-line {
+      display: block;
+    }
+
+    button.review-term {
+      font: inherit;
+      color: inherit;
+      font-weight: 500;
+      background: transparent;
+      border: none;
+      border-bottom: 1px dotted #a8a29e;
+      border-radius: 2px;
+      padding: 0 1px;
+      cursor: pointer;
+      line-height: inherit;
+    }
+
+    button.review-term:hover,
+    button.review-term:focus-visible {
+      background: #f5f5f4;
+      outline: none;
+    }
+
+    button.review-term.target {
+      color: #0f766e;
+      font-weight: 700;
+      background: #ccfbf166;
+      border-bottom: 1.5px dashed #0f766e;
+    }
+
+    button.review-term.target:hover,
+    button.review-term.target:focus-visible {
+      background: #99f6e4;
+    }
+
+    .word-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(28, 25, 23, 0.45);
+      z-index: 40;
+    }
+
+    .word-backdrop.open { display: block; }
+
+    .word-modal {
+      display: none;
+      position: fixed;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: min(440px, calc(100vw - 28px));
+      max-height: min(78vh, 640px);
+      z-index: 41;
+    }
+
+    .word-modal.open { display: block; }
+
+    .word-modal-card {
+      background: #fffdf9;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      padding: 18px 16px 16px;
+      overflow: auto;
+      max-height: min(78vh, 640px);
+    }
+
+    .word-modal-card .wm-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .word-modal-card .wm-word {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .word-modal-card .wm-close {
+      font: inherit;
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 999px;
+      width: 36px;
+      height: 36px;
+      cursor: pointer;
+      color: var(--muted);
+      flex: 0 0 auto;
+    }
+
+    .word-modal-card .wm-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-top: 10px;
+    }
+
+    .word-modal-card .wm-ipa {
+      font-family: "IBM Plex Mono", monospace;
+      color: #0f766e;
+      font-size: 0.88rem;
+    }
+
+    .word-modal-card .wm-zh {
+      margin-top: 10px;
+      font-size: 1rem;
+      font-weight: 600;
+      line-height: 1.45;
+    }
+
+    .word-modal-card .wm-row {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--line);
+      font-size: 0.88rem;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+
+    .word-modal-card .wm-row strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .word-modal-card .wm-related {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 12px;
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+    }
+
+    .word-modal-card .wm-title-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: baseline;
+    }
+
+    .word-modal-card .wm-word-zh {
+      font-size: 1rem;
+      font-weight: 600;
+      color: #0f766e;
+    }
+
+    .word-modal-card .wm-section-title {
+      margin-top: 14px;
+      margin-bottom: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #0f766e;
+      letter-spacing: 0.04em;
+    }
+
+    .word-modal-card .wm-phone-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .word-modal-card .wm-phone {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .word-modal-card .wm-phone .wm-ipa {
+      margin: 0;
+      color: #0f766e;
+    }
+
+    .word-modal-card .wm-tr {
+      margin-top: 8px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: #f5f0e8;
+      font-size: 0.92rem;
+      line-height: 1.55;
+      color: var(--ink);
+    }
+
+    .word-modal-card .wm-forms {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 10px;
+      margin-top: 8px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .word-modal-card .wm-forms span strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .word-modal-card .wm-ex {
+      margin-top: 8px;
+      padding: 10px;
+      border-radius: 10px;
+      background: #fff;
+      border: 1px solid var(--line);
+      font-size: 0.88rem;
+      line-height: 1.5;
+    }
+
+    .word-modal-card .wm-ex .zh {
+      margin-top: 4px;
+      color: var(--muted);
+    }
+
+    .word-modal-card .wm-related h4 {
+      font-size: 0.78rem;
+      color: #115e59;
+      margin-bottom: 6px;
+    }
+
     .flash-ipa {
       margin-top: 10px;
       font-family: "IBM Plex Mono", ui-monospace, monospace;
@@ -1080,6 +1433,7 @@
             </div>
             <div class="toolbar-right">
               <button type="button" class="hide-btn" id="hideEnBtn" aria-pressed="false" title="隐藏英文，只看中文">只看中文</button>
+              <button type="button" class="hide-btn" id="hideZhBtn" aria-pressed="false" title="隐藏中文，只看纯英文">只看纯英文</button>
               <div class="stats" id="stats">—</div>
             </div>
           </div>
@@ -1108,9 +1462,18 @@
     </nav>
   </div>
 
+  <div class="word-backdrop" id="wordBackdrop" hidden></div>
+  <div class="word-modal" id="wordModal" role="dialog" aria-modal="true" aria-label="单词讲解" hidden>
+    <div class="word-modal-card" id="wordModalCard"></div>
+  </div>
+
   <script src="affix-data.js"></script>
+  <script src="affix-reviews.js"></script>
+  <script src="word-dict.js"></script>
   <script>
     const LESSONS = window.AFFIX_LESSONS || [];
+    const REVIEWS = window.AFFIX_REVIEWS || {};
+    const WORD_DICT = window.WORD_DICT || {};
     const LESSON_KEY = "affix-lesson-v1";
     let lessonId = localStorage.getItem(LESSON_KEY) || (LESSONS[0] && LESSONS[0].id) || "";
     let WORDS = [];
@@ -1154,6 +1517,7 @@
 
     const STORE_KEY = "affix-known-v2";
     const HIDE_KEY = "neg-affix-hide-en-v1";
+    const HIDE_ZH_KEY = "affix-hide-zh-v1";
     const DAY_KEY = "affix-plan-day-v2";
     const DONE_KEY = "affix-plan-done-v2";
     const PLAN_ORDER = ["neg1", "neg2", "mean1", "mean2", "mean3", "mean4", "pos", "verb", "noun", "adj"];
@@ -1178,7 +1542,8 @@
       mode: "plan",
       prefix: "all",
       dayWords: null,
-      hideEn: localStorage.getItem(HIDE_KEY) === "1",
+      hideEn: localStorage.getItem(HIDE_KEY) === "1" && localStorage.getItem(HIDE_ZH_KEY) !== "1",
+      hideZh: localStorage.getItem(HIDE_ZH_KEY) === "1",
       known: loadKnown(),
       planDay: Number(localStorage.getItem(DAY_KEY) || 1),
       planDone: loadPlanDone(),
@@ -1548,11 +1913,12 @@
     }
 
     // Single audio source only — avoid TTS + online voice playing twice
-    function speak(text, btn) {
+    function speak(text, btn, type) {
       if (!text) return;
       const token = ++speakToken;
+      const voiceType = type === 1 || type === "1" ? "1" : "2";
 
-      document.querySelectorAll(".speak-btn.playing, .btn.playing").forEach((b) => b.classList.remove("playing"));
+      document.querySelectorAll(".speak-btn.playing, .btn.playing, .choice-speak.playing").forEach((b) => b.classList.remove("playing"));
       if (btn) btn.classList.add("playing");
 
       const clearPlaying = () => {
@@ -1569,8 +1935,12 @@
 
       audioEl.onended = clearPlaying;
       audioEl.onerror = clearPlaying;
-      audioEl.src = "https://dict.youdao.com/dictvoice?audio=" + encodeURIComponent(text) + "&type=2";
+      audioEl.src = "https://dict.youdao.com/dictvoice?audio=" + encodeURIComponent(text) + "&type=" + voiceType;
       audioEl.play().catch(clearPlaying);
+    }
+
+    function speakBtnTyped(word, type, label) {
+      return `<button type="button" class="speak-btn" data-speak="${esc(word)}" data-speak-type="${type}" aria-label="${esc(label || "朗读")}">🔊</button>`;
     }
 
     function renderFilters() {
@@ -1584,13 +1954,22 @@
     }
 
     function syncHideBtn() {
-      const btn = document.getElementById("hideEnBtn");
-      if (!btn) return;
+      const enBtn = document.getElementById("hideEnBtn");
+      const zhBtn = document.getElementById("hideZhBtn");
       const show = state.mode === "browse";
-      btn.hidden = !show;
-      btn.classList.toggle("active", state.hideEn);
-      btn.setAttribute("aria-pressed", state.hideEn ? "true" : "false");
-      btn.textContent = state.hideEn ? "显示英文" : "只看中文";
+      if (enBtn) {
+        enBtn.hidden = !show;
+        enBtn.classList.toggle("active", state.hideEn);
+        enBtn.setAttribute("aria-pressed", state.hideEn ? "true" : "false");
+        enBtn.textContent = state.hideEn ? "显示英文" : "只看中文";
+      }
+      if (zhBtn) {
+        zhBtn.hidden = !show;
+        zhBtn.classList.toggle("active", state.hideZh);
+        zhBtn.classList.toggle("en-only", true);
+        zhBtn.setAttribute("aria-pressed", state.hideZh ? "true" : "false");
+        zhBtn.textContent = state.hideZh ? "显示中文" : "只看纯英文";
+      }
     }
 
     function syncShell() {
@@ -1620,6 +1999,7 @@
       syncShell();
       const main = document.getElementById("main");
       main.classList.toggle("hide-en", state.mode === "browse" && state.hideEn);
+      main.classList.toggle("hide-zh", state.mode === "browse" && state.hideZh);
       if (state.mode === "plan") main.innerHTML = renderPlan();
       else if (state.mode === "browse") main.innerHTML = renderBrowse();
       else if (state.mode === "flash") main.innerHTML = renderFlash();
@@ -1692,6 +2072,489 @@
       return w.kind === "suffix" ? `${w.base} + ${w.prefix}` : `${w.prefix} + ${w.base}`;
     }
 
+    function reviewTermsFor(lesson) {
+      const terms = [];
+      const seen = new Set();
+      for (const g of lesson.groups || []) {
+        for (const w of g.words || []) {
+          for (const term of [w.base, w.word]) {
+            if (!term) continue;
+            const key = String(term).toLowerCase();
+            if (seen.has(key)) continue;
+            seen.add(key);
+            terms.push(String(term));
+          }
+        }
+      }
+      terms.sort((a, b) => b.length - a.length);
+      return terms;
+    }
+
+    const COMMON_WORD_ZH = {
+      a: "一个（不定冠词）",
+      an: "一个（元音前）",
+      the: "这/那（定冠词）",
+      this: "这个",
+      that: "那个",
+      these: "这些",
+      those: "那些",
+      is: "是",
+      are: "是",
+      am: "是",
+      was: "是（过去）",
+      were: "是（过去）",
+      be: "是；成为",
+      been: "曾经是",
+      being: "正在；存在",
+      i: "我",
+      you: "你；你们",
+      he: "他",
+      she: "她",
+      it: "它",
+      we: "我们",
+      they: "他们",
+      my: "我的",
+      your: "你的",
+      his: "他的",
+      her: "她的",
+      its: "它的",
+      our: "我们的",
+      their: "他们的",
+      me: "我（宾格）",
+      him: "他（宾格）",
+      them: "他们（宾格）",
+      us: "我们（宾格）",
+      and: "和",
+      or: "或者",
+      but: "但是",
+      not: "不",
+      yes: "是的",
+      do: "做；助动词",
+      does: "做（三单）",
+      did: "做（过去）",
+      can: "能；可以",
+      could: "能；可以（过去）",
+      will: "将要",
+      would: "会；愿意",
+      should: "应该",
+      must: "必须",
+      need: "需要",
+      needs: "需要",
+      to: "到；去；不定式符号",
+      of: "……的",
+      in: "在……里",
+      on: "在……上",
+      at: "在",
+      for: "为了；给",
+      with: "和；用",
+      from: "从",
+      by: "被；靠",
+      about: "关于",
+      into: "进入",
+      now: "现在",
+      today: "今天",
+      every: "每个",
+      day: "天；日子",
+      first: "第一；首先",
+      here: "这里",
+      there: "那里",
+      more: "更多",
+      no: "不；没有",
+      please: "请",
+      let: "让",
+      look: "看；看起来",
+      looks: "看起来",
+      feel: "感觉",
+      felt: "感觉（过去）",
+      sounds: "听起来",
+      bag: "包",
+      answer: "答案",
+      plan: "计划",
+      idea: "想法",
+      road: "路",
+      door: "门",
+      word: "单词",
+      time: "时间",
+      school: "学校",
+      useful: "有用的",
+      important: "重要的",
+      helps: "帮助",
+      help: "帮助",
+      talked: "谈论（过去）",
+      talk: "谈论",
+      write: "写",
+      read: "读",
+      walk: "走",
+      works: "工作",
+      work: "工作",
+      speaks: "说",
+      speak: "说",
+      learn: "学习",
+      learned: "学习（过去）",
+      remember: "记住",
+      simple: "简单的",
+      sentences: "句子（复数）",
+      sentence: "句子",
+      each: "每个",
+      one: "一；一个",
+    };
+
+    const dictCache = new Map();
+
+    function targetSetFor(lesson) {
+      return new Set(reviewTermsFor(lesson).map((t) => t.toLowerCase()));
+    }
+
+    function linkifySentence(sentence, targets) {
+      return String(sentence || "").replace(/[A-Za-z]+(?:'[A-Za-z]+)?(?:-[A-Za-z]+)*/g, (word) => {
+        const isTarget = targets.has(word.toLowerCase());
+        return `<button type="button" class="review-term${isTarget ? " target" : ""}" data-review-term="${esc(word)}">${esc(word)}</button>`;
+      });
+    }
+
+    function findTermHits(term) {
+      const t = String(term || "").toLowerCase();
+      const lesson = lessonById(lessonId);
+      const hits = [];
+      for (const g of lesson.groups || []) {
+        for (const w of g.words || []) {
+          if (w.word && String(w.word).toLowerCase() === t) {
+            hits.push({
+              role: "derived",
+              display: w.word,
+              meaning: w.meaning,
+              pos: w.pos || "",
+              ipa: w.ipa || "",
+              example: w.example || "",
+              note: w.note || g.note || "",
+              affix: g.affix,
+              memory: g.memory || "",
+              kind: lesson.kind || "prefix",
+              base: w.base || "",
+              baseMeaning: w.baseMeaning || "",
+              basePos: w.basePos || "",
+              baseIpa: w.baseIpa || "",
+            });
+          }
+          if (w.base && String(w.base).toLowerCase() === t) {
+            hits.push({
+              role: "base",
+              display: w.base,
+              meaning: w.baseMeaning || "",
+              pos: w.basePos || w.pos || "",
+              ipa: w.baseIpa || "",
+              example: "",
+              note: "",
+              affix: g.affix,
+              memory: g.memory || "",
+              kind: lesson.kind || "prefix",
+              relatedWord: w.word,
+              relatedMeaning: w.meaning,
+              relatedPos: w.pos || "",
+              relatedIpa: w.ipa || "",
+            });
+          }
+        }
+      }
+      return hits;
+    }
+
+    function showWordModalShell(term, bodyHtml) {
+      const card = document.getElementById("wordModalCard");
+      const modal = document.getElementById("wordModal");
+      const backdrop = document.getElementById("wordBackdrop");
+      card.innerHTML = `
+        <div class="wm-top">
+          <div class="wm-word">${esc(term)}</div>
+          <button type="button" class="wm-close" data-close-word aria-label="关闭">×</button>
+        </div>
+        ${bodyHtml}`;
+      modal.hidden = false;
+      backdrop.hidden = false;
+      requestAnimationFrame(() => {
+        modal.classList.add("open");
+        backdrop.classList.add("open");
+      });
+    }
+
+    function renderLessonHitModal(term, hits) {
+      const main = hits[0];
+      const formulaText =
+        main.role === "derived" && main.base
+          ? main.kind === "suffix"
+            ? `${main.base} + ${main.affix}`
+            : `${main.affix} + ${main.base}`
+          : "";
+      const related =
+        main.role === "derived" && main.base
+          ? `<div class="wm-related">
+              <h4>对应原词</h4>
+              <div><strong>${esc(main.base)}</strong> ${esc(main.basePos || "")}</div>
+              ${main.baseIpa ? `<div class="wm-ipa">${esc(main.baseIpa)}</div>` : ""}
+              <div>${esc(zhText(main.baseMeaning))}</div>
+            </div>`
+          : main.role === "base" && main.relatedWord
+          ? `<div class="wm-related">
+              <h4>本课派生词 · ${esc(main.affix)}</h4>
+              <div><strong>${esc(main.relatedWord)}</strong> ${esc(main.relatedPos || "")}</div>
+              ${main.relatedIpa ? `<div class="wm-ipa">${esc(main.relatedIpa)}</div>` : ""}
+              <div>${esc(zhText(main.relatedMeaning))}</div>
+              ${main.memory ? `<div style="margin-top:6px">记忆：${esc(main.memory)}</div>` : ""}
+            </div>`
+          : "";
+      const more =
+        hits.length > 1
+          ? `<div class="wm-row">本课还有 ${hits.length - 1} 处相关用法，可对照词表查看。</div>`
+          : "";
+      showWordModalShell(
+        main.display,
+        `
+        <div class="wm-meta">
+          ${speakBtn(main.display)}
+          ${main.pos ? `<span class="pos-badge">${esc(main.pos)}</span>` : ""}
+          ${main.role === "derived" ? `<span class="pos-badge">${esc(main.affix)}</span>` : `<span class="pos-badge">原词</span>`}
+          ${main.ipa ? `<span class="wm-ipa">${esc(main.ipa)}</span>` : ""}
+        </div>
+        <div class="wm-zh">${esc(zhText(main.meaning))}</div>
+        ${formulaText ? `<div class="wm-row"><strong>构词</strong> · ${esc(formulaText)}</div>` : ""}
+        ${main.memory ? `<div class="wm-row"><strong>词缀提示</strong> · ${esc(main.memory)}</div>` : ""}
+        ${main.note ? `<div class="wm-row"><strong>备注</strong> · ${esc(main.note)}</div>` : ""}
+        ${main.example ? `<div class="wm-row"><strong>例句</strong> · ${esc(main.example)}</div>` : ""}
+        ${related}
+        ${more}`
+      );
+    }
+
+    function shortGlossFromTrs(trs) {
+      if (!trs || !trs.length) return "";
+      const first = String(trs[0]);
+      const m = first.match(/[\u4e00-\u9fff].*$/);
+      if (!m) return first.replace(/^[a-z]+\.\s*/i, "").split(/[；;]/)[0].trim();
+      return m[0].split(/[；;]/)[0].trim();
+    }
+
+    function renderRichDictBody(clean, cached, lessonHits) {
+      const phones = `
+        <div class="wm-phone-row">
+          <div class="wm-phone">
+            <span>英</span>
+            ${speakBtnTyped(clean, 1, "英音")}
+            <span class="wm-ipa">${cached.uk ? "/" + esc(cached.uk) + "/" : "—"}</span>
+          </div>
+          <div class="wm-phone">
+            <span>美</span>
+            ${speakBtnTyped(clean, 2, "美音")}
+            <span class="wm-ipa">${cached.us ? "/" + esc(cached.us) + "/" : "—"}</span>
+          </div>
+        </div>`;
+      const trsHtml = (cached.trs || [])
+        .map((line) => `<div class="wm-tr">${esc(line)}</div>`)
+        .join("");
+      const formsHtml = (cached.forms || []).length
+        ? `<div class="wm-section-title">变形</div>
+           <div class="wm-forms">${cached.forms
+             .map((f) => `<span><strong>${esc(f.name)}</strong> ${esc(f.value)}</span>`)
+             .join("")}</div>`
+        : "";
+      const exHtml = (cached.examples || []).length
+        ? `<div class="wm-section-title">例句</div>
+           ${cached.examples
+             .map(
+               (ex) => `<div class="wm-ex">
+                 <div>${esc(ex.en)} ${speakBtnTyped(ex.en, 2, "朗读例句")}</div>
+                 <div class="zh">${esc(ex.zh || "")}</div>
+               </div>`
+             )
+             .join("")}`
+        : "";
+      const examHtml = (cached.exam || []).length
+        ? `<div class="wm-row">考试标签：${cached.exam.map((x) => esc(x)).join(" · ")}</div>`
+        : "";
+      const lessonHtml = lessonHits && lessonHits.length
+        ? `<div class="wm-related">
+            <h4>本课相关</h4>
+            <div>${esc(zhText(lessonHits[0].meaning || ""))}</div>
+            ${lessonHits[0].affix ? `<div style="margin-top:6px">词缀：${esc(lessonHits[0].affix)}${lessonHits[0].memory ? " · " + esc(lessonHits[0].memory) : ""}</div>` : ""}
+          </div>`
+        : "";
+
+      return `
+        <div class="wm-section-title" style="margin-top:0">发音</div>
+        ${phones}
+        <div class="wm-section-title">常见释义</div>
+        ${trsHtml || `<div class="wm-tr">暂无详细中文释义</div>`}
+        ${formsHtml}
+        ${exHtml}
+        ${examHtml}
+        ${lessonHtml}`;
+    }
+
+    function richDictTitle(clean, cached) {
+      const gloss = shortGlossFromTrs(cached.trs);
+      return `
+        <div class="wm-title-row">
+          <div class="wm-word">${esc(clean)}</div>
+          ${gloss ? `<div class="wm-word-zh">- ${esc(gloss)}</div>` : ""}
+        </div>`;
+    }
+
+    async function fetchDict(term) {
+      const key = String(term || "").toLowerCase();
+      if (dictCache.has(key)) return dictCache.get(key);
+      const result = { phonetic: "", meanings: [], zh: "" };
+      try {
+        const res = await fetch("https://api.dictionaryapi.dev/api/v2/entries/en/" + encodeURIComponent(key));
+        if (res.ok) {
+          const data = await res.json();
+          const entry = Array.isArray(data) ? data[0] : null;
+          if (entry) {
+            result.phonetic = entry.phonetic || (entry.phonetics || []).map((p) => p.text).find(Boolean) || "";
+            for (const m of entry.meanings || []) {
+              const defs = (m.definitions || []).slice(0, 3).map((d) => d.definition).filter(Boolean);
+              const examples = (m.definitions || []).map((d) => d.example).filter(Boolean).slice(0, 1);
+              if (defs.length) {
+                result.meanings.push({
+                  pos: m.partOfSpeech || "",
+                  defs,
+                  examples,
+                });
+              }
+            }
+          }
+        }
+      } catch (_) {
+        /* ignore */
+      }
+      if (COMMON_WORD_ZH[key]) result.zh = COMMON_WORD_ZH[key];
+      dictCache.set(key, result);
+      return result;
+    }
+
+    async function openWordModal(term) {
+      const clean = String(term || "").trim();
+      if (!clean) return;
+      const key = clean.toLowerCase();
+      const lessonHits = findTermHits(clean);
+      const cached = WORD_DICT[key];
+
+      if (cached && (cached.trs || []).length) {
+        const card = document.getElementById("wordModalCard");
+        const modal = document.getElementById("wordModal");
+        const backdrop = document.getElementById("wordBackdrop");
+        card.innerHTML = `
+          <div class="wm-top">
+            ${richDictTitle(clean, cached)}
+            <button type="button" class="wm-close" data-close-word aria-label="关闭">×</button>
+          </div>
+          ${renderRichDictBody(clean, cached, lessonHits)}`;
+        modal.hidden = false;
+        backdrop.hidden = false;
+        requestAnimationFrame(() => {
+          modal.classList.add("open");
+          backdrop.classList.add("open");
+        });
+        return;
+      }
+
+      if (lessonHits.length) {
+        renderLessonHitModal(clean, lessonHits);
+        return;
+      }
+
+      showWordModalShell(
+        clean,
+        `
+        <div class="wm-meta">${speakBtn(clean)}<span class="pos-badge">查询中</span></div>
+        <div class="wm-zh">正在查询发音和意思…</div>`
+      );
+
+      const info = await fetchDict(clean);
+      const card = document.getElementById("wordModalCard");
+      if (!card || card.querySelector(".wm-word")?.textContent !== clean) return;
+
+      const meaningHtml = (info.meanings || [])
+        .map(
+          (m) => `
+          <div class="wm-tr">
+            <strong>${esc(m.pos || "释义")}</strong><br>
+            ${m.defs.map((d) => esc(d)).join("<br>")}
+            ${(m.examples || []).map((ex) => `<div class="zh" style="margin-top:4px">例：${esc(ex)}</div>`).join("")}
+          </div>`
+        )
+        .join("");
+
+      card.innerHTML = `
+        <div class="wm-top">
+          <div class="wm-title-row">
+            <div class="wm-word">${esc(clean)}</div>
+            ${info.zh ? `<div class="wm-word-zh">- ${esc(info.zh)}</div>` : ""}
+          </div>
+          <button type="button" class="wm-close" data-close-word aria-label="关闭">×</button>
+        </div>
+        <div class="wm-phone-row">
+          <div class="wm-phone"><span>英</span> ${speakBtnTyped(clean, 1, "英音")}</div>
+          <div class="wm-phone"><span>美</span> ${speakBtnTyped(clean, 2, "美音")}
+            ${info.phonetic ? `<span class="wm-ipa">${esc(info.phonetic)}</span>` : ""}
+          </div>
+        </div>
+        <div class="wm-section-title">常见释义</div>
+        ${meaningHtml || `<div class="wm-tr">暂时查不到详细释义，可点喇叭听发音。</div>`}
+        <div class="wm-row">未命中本地词典时，会用在线英文词典补充（可能只有英文释义）。</div>`;
+    }
+
+    function closeWordModal() {
+      const modal = document.getElementById("wordModal");
+      const backdrop = document.getElementById("wordBackdrop");
+      modal.classList.remove("open");
+      backdrop.classList.remove("open");
+      setTimeout(() => {
+        modal.hidden = true;
+        backdrop.hidden = true;
+      }, 180);
+    }
+
+    function renderReview() {
+      if (state.prefix !== "all") return "";
+      const review = REVIEWS[lessonId];
+      if (!review || !review.en) return "";
+      const lesson = lessonById(lessonId);
+      const targets = targetSetFor(lesson);
+      const enLines = String(review.en || "").split(/\n/);
+      const zhLines = String(review.zh || "").split(/\n/);
+
+      const rows = enLines.map((enRaw, idx) => {
+        const en = enRaw.trimEnd();
+        const zh = (zhLines[idx] || "").trimEnd();
+        if (!en.trim()) return "";
+        const trimmed = en.trim();
+        if (/^\[.+\]$/.test(trimmed)) {
+          return `<div class="review-line is-affix">${esc(trimmed)}</div>`;
+        }
+        if (/^Simple sentences|^「/.test(trimmed) || /one sentence for each word/i.test(trimmed)) {
+          return `<div class="review-line is-head">${esc(trimmed)}</div>`;
+        }
+        return `
+          <div class="review-line">
+            <div class="review-en-row">
+              <div class="review-sent">${linkifySentence(trimmed, targets)}</div>
+              <button type="button" class="review-eye" data-review-eye aria-label="显示中文" aria-pressed="false" title="显示中文">👁</button>
+            </div>
+            <div class="review-zh-line">${esc(zh || "（暂无译文）")}</div>
+          </div>`;
+      });
+
+      return `
+        <section class="review-block">
+          <div class="review-head">
+            <h3>${esc(review.title || "复习句子")}</h3>
+            <div class="review-tip">点 👁 看这句中文；点任意英文单词看发音和意思（本课词绿色高亮）</div>
+          </div>
+          <div class="review-list">
+            ${rows.join("")}
+          </div>
+        </section>`;
+    }
+
     function renderBrowse() {
       const list = filteredPairs();
       if (!list.length) return `<div class="empty">这个词缀下没有词。</div>`;
@@ -1700,8 +2563,10 @@
 
       const banner = state.hideEn
         ? `<div class="lesson-banner">已隐藏英文，只显示中文。点卡片可临时查看英文。</div>`
+        : state.hideZh
+        ? `<div class="lesson-banner">已隐藏中文，只显示纯英文。点卡片可临时查看中文。</div>`
         : state.prefix === "all"
-        ? `<div class="lesson-banner">先看口诀。点上面的词缀只背一组。闪卡、测验、拼写按<strong>单个单词</strong>练。</div>`
+        ? `<div class="lesson-banner">先看口诀。滑到课末：点 👁 看中文，点任意单词看发音和意思。</div>`
         : `<div class="lesson-banner"><strong>${esc(state.prefix)}</strong> · ${esc(PREFIX_NOTE[state.prefix] || "")}</div>`;
 
       const groups = {};
@@ -1748,7 +2613,7 @@
             }).join("")}
           </div>
         </section>
-      `).join("");
+      `).join("") + renderReview();
     }
 
     function ensureFlashQueue() {
@@ -2026,8 +2891,38 @@
 
     document.getElementById("hideEnBtn").addEventListener("click", () => {
       state.hideEn = !state.hideEn;
+      if (state.hideEn) state.hideZh = false;
+      localStorage.setItem(HIDE_KEY, state.hideEn ? "1" : "0");
+      localStorage.setItem(HIDE_ZH_KEY, state.hideZh ? "1" : "0");
+      render();
+    });
+
+    document.getElementById("hideZhBtn").addEventListener("click", () => {
+      state.hideZh = !state.hideZh;
+      if (state.hideZh) state.hideEn = false;
+      localStorage.setItem(HIDE_ZH_KEY, state.hideZh ? "1" : "0");
       localStorage.setItem(HIDE_KEY, state.hideEn ? "1" : "0");
       render();
+    });
+
+    document.getElementById("wordBackdrop").addEventListener("click", closeWordModal);
+    document.getElementById("wordModal").addEventListener("click", (e) => {
+      if (e.target.closest("[data-close-word]")) {
+        closeWordModal();
+        return;
+      }
+      const speakEl = e.target.closest("[data-speak]");
+      if (speakEl) {
+        e.preventDefault();
+        speak(
+          speakEl.dataset.speak,
+          speakEl.classList.contains("speak-btn") ? speakEl : null,
+          speakEl.dataset.speakType
+        );
+      }
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeWordModal();
     });
 
     document.querySelector(".modes").addEventListener("click", (e) => {
@@ -2095,7 +2990,24 @@
         const btn = speakEl.classList.contains("speak-btn") || speakEl.classList.contains("btn") || speakEl.classList.contains("choice-speak")
           ? speakEl
           : null;
-        speak(speakEl.dataset.speak, btn);
+        speak(speakEl.dataset.speak, btn, speakEl.dataset.speakType);
+        return;
+      }
+
+      const reviewEye = e.target.closest("[data-review-eye]");
+      if (reviewEye) {
+        const line = reviewEye.closest(".review-line");
+        if (line) {
+          const open = line.classList.toggle("open");
+          reviewEye.setAttribute("aria-pressed", open ? "true" : "false");
+          reviewEye.title = open ? "隐藏中文" : "显示中文";
+        }
+        return;
+      }
+
+      const reviewTerm = e.target.closest("[data-review-term]");
+      if (reviewTerm) {
+        openWordModal(reviewTerm.dataset.reviewTerm);
         return;
       }
 
@@ -2109,10 +3021,10 @@
         return;
       }
 
-      // 只看中文时：点卡片临时显示/隐藏英文
-      if (state.mode === "browse" && state.hideEn) {
+      // 只看中文 / 只看纯英文：点卡片临时显示隐藏内容
+      if (state.mode === "browse" && (state.hideEn || state.hideZh)) {
         const pair = e.target.closest(".pair");
-        if (pair && !e.target.closest("[data-toggle],[data-speak]")) {
+        if (pair && !e.target.closest("[data-toggle],[data-speak],[data-review-term]")) {
           pair.classList.toggle("revealed");
           return;
         }
