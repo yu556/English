@@ -425,6 +425,8 @@
     .plan-day:first-of-type { border-top: none; }
     .plan-day.done { background: #f0fdf4; }
     .plan-day.today { background: #fff7ed; }
+    .plan-day.week-review { background: #f0fdfa; }
+    .plan-day.week-review .plan-day-num { color: #0f766e; }
     .plan-day-num {
       font-family: "IBM Plex Mono", ui-monospace, monospace;
       font-weight: 600;
@@ -1518,8 +1520,8 @@
     const STORE_KEY = "affix-known-v2";
     const HIDE_KEY = "neg-affix-hide-en-v1";
     const HIDE_ZH_KEY = "affix-hide-zh-v1";
-    const DAY_KEY = "affix-plan-day-v2";
-    const DONE_KEY = "affix-plan-done-v2";
+    const DAY_KEY = "affix-plan-day-v3";
+    const DONE_KEY = "affix-plan-done-v3";
     const PLAN_ORDER = ["neg1", "neg2", "mean1", "mean2", "mean3", "mean4", "pos", "verb", "noun", "adj"];
     const PLAN_PHASE = {
       neg1: { week: 1, name: "第1周 · 否定前缀", tip: "先记「不」。看词根开头字母选 in / im / ir / il。" },
@@ -1627,6 +1629,7 @@
             week: week.week,
             weekName: week.weekName,
             weekTip: week.weekTip,
+            isWeekReview: false,
             lessonId: lessons[0],
             lessonIds: lessons,
             lessonShort: shorts.join(" / "),
@@ -1638,6 +1641,28 @@
             count: slice.length,
             title: affixes.join(" · "),
           });
+        });
+
+        // 每周最后加「本周总复习」
+        day += 1;
+        const weekLessons = [...new Set(week.items.map((x) => x.lessonId))];
+        const weekAffixes = [...new Set(week.items.map((x) => x.affix))];
+        days.push({
+          day,
+          week: week.week,
+          weekName: week.weekName,
+          weekTip: week.weekTip,
+          isWeekReview: true,
+          lessonId: weekLessons[0],
+          lessonIds: weekLessons,
+          lessonShort: "本周总复习",
+          affix: "all",
+          affixes: weekAffixes,
+          memory: week.weekTip || "",
+          note: "",
+          words: week.items.map((x) => x.word),
+          count: week.items.length,
+          title: "本周总复习",
         });
       }
       return days;
@@ -1765,8 +1790,12 @@
       });
       const h1 = document.querySelector(".brand h1");
       const sub = document.querySelector(".brand p");
-      if (h1) h1.textContent = `第 ${day.day} 天`;
-      if (sub) sub.textContent = `${day.title} · ${day.count} 词`;
+      if (h1) h1.textContent = day.isWeekReview ? `${day.weekName}` : `第 ${day.day} 天`;
+      if (sub) {
+        sub.textContent = day.isWeekReview
+          ? `本周总复习 · ${day.count} 词`
+          : `${day.title} · ${day.count} 词`;
+      }
       renderLessons();
       renderFilters();
       render();
@@ -1816,15 +1845,16 @@
               const known = d.words.filter((w) => ids.some((id) => state.known.has(id + "|" + w))).length;
               const isDone = state.planDone.has(d.day);
               const isToday = d.day === state.planDay;
+              const isWeekReview = !!d.isWeekReview;
               return `
-                <div class="plan-day ${isDone ? "done" : ""} ${isToday ? "today" : ""}">
-                  <div class="plan-day-num">D${d.day}</div>
+                <div class="plan-day ${isDone ? "done" : ""} ${isToday ? "today" : ""} ${isWeekReview ? "week-review" : ""}">
+                  <div class="plan-day-num">${isWeekReview ? "总" : "D" + d.day}</div>
                   <div>
-                    <div class="plan-day-title">${d.count} 词 · ${esc(d.title)}</div>
-                    <div class="plan-day-meta">${esc(d.lessonShort)}${d.memory ? " · " + esc(d.memory) : ""} · 已掌握 ${known}/${d.count}</div>
+                    <div class="plan-day-title">${isWeekReview ? `本周 ${d.count} 词总复习` : `${d.count} 词 · ${esc(d.title)}`}</div>
+                    <div class="plan-day-meta">${esc(d.lessonShort)}${!isWeekReview && d.memory ? " · " + esc(d.memory) : ""}${isWeekReview ? " · 学完本周后统一复习" : ""} · 已掌握 ${known}/${d.count}</div>
                   </div>
                   <div class="plan-day-actions">
-                    <button type="button" class="btn ghost" data-plan-open="${d.day}" data-plan-mode="browse">看词</button>
+                    <button type="button" class="btn ghost" data-plan-open="${d.day}" data-plan-mode="browse">${isWeekReview ? "总复习" : "看词"}</button>
                     <button type="button" class="btn primary" data-plan-open="${d.day}" data-plan-mode="flash">闪卡</button>
                     ${isDone
                       ? `<button type="button" class="btn ok" data-plan-undone="${d.day}">已完成</button>`
@@ -2513,41 +2543,129 @@
       }, 180);
     }
 
+    function buildSentenceMap() {
+      const map = new Map();
+      const allTerms = [];
+      for (const lesson of LESSONS) {
+        for (const g of lesson.groups || []) {
+          for (const w of g.words || []) {
+            if (w.word) allTerms.push(String(w.word));
+            if (w.base) allTerms.push(String(w.base));
+          }
+        }
+      }
+      allTerms.sort((a, b) => b.length - a.length);
+      const uniq = [];
+      const seen = new Set();
+      for (const t of allTerms) {
+        const k = t.toLowerCase();
+        if (seen.has(k)) continue;
+        seen.add(k);
+        uniq.push(t);
+      }
+
+      for (const lesson of LESSONS) {
+        const review = REVIEWS[lesson.id];
+        if (!review) continue;
+        const enLines = String(review.en || "").split(/\n/);
+        const zhLines = String(review.zh || "").split(/\n/);
+        for (let i = 0; i < enLines.length; i++) {
+          const en = enLines[i].trim();
+          const zh = (zhLines[i] || "").trim();
+          if (!en || /^\[.+\]$/.test(en) || /^Simple sentences|^「/.test(en) || /one sentence for each word/i.test(en)) {
+            continue;
+          }
+          let hit = null;
+          for (const term of uniq) {
+            const re = new RegExp("(^|[^a-zA-Z])" + term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "([^a-zA-Z]|$)", "i");
+            if (re.test(en)) {
+              hit = term.toLowerCase();
+              break;
+            }
+          }
+          if (hit && !map.has(hit)) map.set(hit, { en, zh });
+        }
+      }
+      return map;
+    }
+
+    const SENTENCE_MAP = buildSentenceMap();
+
+    function fallbackSentence(pair) {
+      const term = pair.word;
+      const meaning = pair.meaning || "";
+      const pos = String(pair.pos || "").toLowerCase();
+      const m = String(meaning).split(/[；;]/)[0].trim() || "……";
+      const bare = m.replace(/的$/g, "") || m;
+      if (pos.startsWith("adj")) {
+        return { en: `This word is ${term}.`, zh: `这个词是${m}。` };
+      }
+      if (pos.startsWith("v")) {
+        return { en: `I ${term} every day.`, zh: `我每天都${bare}。` };
+      }
+      if (pos.startsWith("n")) {
+        return { en: `I need ${term}.`, zh: `我需要${bare}。` };
+      }
+      return { en: `I remember ${term}.`, zh: `我记得 ${term}（${m}）。` };
+    }
+
+    function sentenceForPair(pair) {
+      const key = String(pair.word || "").toLowerCase();
+      return SENTENCE_MAP.get(key) || fallbackSentence(pair);
+    }
+
+    function currentPlanDay() {
+      if (!state.dayWords) return null;
+      return PLAN_DAYS.find((d) => d.day === state.planDay) || null;
+    }
+
     function renderReview() {
       if (state.prefix !== "all") return "";
-      const review = REVIEWS[lessonId];
-      if (!review || !review.en) return "";
-      const lesson = lessonById(lessonId);
-      const targets = targetSetFor(lesson);
-      const enLines = String(review.en || "").split(/\n/);
-      const zhLines = String(review.zh || "").split(/\n/);
+      const pairs = filteredPairs();
+      if (!pairs.length) return "";
 
-      const rows = enLines.map((enRaw, idx) => {
-        const en = enRaw.trimEnd();
-        const zh = (zhLines[idx] || "").trimEnd();
-        if (!en.trim()) return "";
-        const trimmed = en.trim();
-        if (/^\[.+\]$/.test(trimmed)) {
-          return `<div class="review-line is-affix">${esc(trimmed)}</div>`;
+      const day = currentPlanDay();
+      const targets = new Set();
+      for (const p of pairs) {
+        targets.add(String(p.word).toLowerCase());
+        if (p.base) targets.add(String(p.base).toLowerCase());
+      }
+
+      // 按当前可见词表出句：一天有几个词就几句；本周总复习则是本周全部词
+      const rows = [];
+      let lastAffix = "";
+      for (const pair of pairs) {
+        if (pair.prefix && pair.prefix !== lastAffix) {
+          lastAffix = pair.prefix;
+          rows.push(`<div class="review-line is-affix">[${esc(pair.prefix)}]</div>`);
         }
-        if (/^Simple sentences|^「/.test(trimmed) || /one sentence for each word/i.test(trimmed)) {
-          return `<div class="review-line is-head">${esc(trimmed)}</div>`;
-        }
-        return `
+        const sent = sentenceForPair(pair);
+        rows.push(`
           <div class="review-line">
             <div class="review-en-row">
-              <div class="review-sent">${linkifySentence(trimmed, targets)}</div>
+              <div class="review-sent">${linkifySentence(sent.en, targets)}</div>
               <button type="button" class="review-eye" data-review-eye aria-label="显示中文" aria-pressed="false" title="显示中文">👁</button>
             </div>
-            <div class="review-zh-line">${esc(zh || "（暂无译文）")}</div>
-          </div>`;
-      });
+            <div class="review-zh-line">${esc(sent.zh || "（暂无译文）")}</div>
+          </div>`);
+      }
+
+      const title = day
+        ? day.isWeekReview
+          ? `${day.weekName} · 本周总复习`
+          : `第 ${day.day} 天复习句子`
+        : "复习句子";
+      const tip = day
+        ? day.isWeekReview
+          ? `本周共 ${pairs.length} 词，一词一句；点 👁 看中文`
+          : `今日 ${pairs.length} 词，一词一句；点 👁 看中文`
+        : `当前 ${pairs.length} 词，一词一句；点 👁 看中文`;
 
       return `
         <section class="review-block">
           <div class="review-head">
-            <h3>${esc(review.title || "复习句子")}</h3>
-            <div class="review-tip">点 👁 看这句中文；点任意英文单词看发音和意思（本课词绿色高亮）</div>
+            <h3>${esc(title)}</h3>
+            <div class="review-tip">${esc(tip)}；点单词看发音和意思</div>
           </div>
           <div class="review-list">
             ${rows.join("")}
@@ -2566,7 +2684,13 @@
         : state.hideZh
         ? `<div class="lesson-banner">已隐藏中文，只显示纯英文。点卡片可临时查看中文。</div>`
         : state.prefix === "all"
-        ? `<div class="lesson-banner">先看口诀。滑到课末：点 👁 看中文，点任意单词看发音和意思。</div>`
+        ? `<div class="lesson-banner">${
+            state.dayWords
+              ? (currentPlanDay() && currentPlanDay().isWeekReview
+                  ? "本周总复习：下面是本周全部词。滚到课末有对应复习句子。"
+                  : "今日计划词在这里。滚到课末：有几词就几句复习。")
+              : "先看口诀。滑到课末：点 👁 看中文，点任意单词看发音和意思。"
+          }</div>`
         : `<div class="lesson-banner"><strong>${esc(state.prefix)}</strong> · ${esc(PREFIX_NOTE[state.prefix] || "")}</div>`;
 
       const groups = {};
