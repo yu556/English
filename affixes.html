@@ -2709,16 +2709,11 @@
 
       const targets = new Set(items.map((it) => String(it.word).toLowerCase()));
 
-      // 原词 + 派生词都出句：expensive / inexpensive 各一句
-      const rows = [];
-      let lastAffix = "";
-      for (const item of items) {
-        if (item.prefix && item.prefix !== lastAffix) {
-          lastAffix = item.prefix;
-          rows.push(`<div class="review-line is-affix">[${esc(item.prefix)}]</div>`);
-        }
+      // 原词 + 派生词都出句，并乱序，避免按词缀成对排列
+      const shuffled = shuffle(items.slice());
+      const rows = shuffled.map((item) => {
         const sent = sentenceForItem(item);
-        rows.push(`
+        return `
           <div class="review-line">
             <div class="review-en-row">
               <div class="review-sent">${linkifySentence(sent.en, targets)}</div>
@@ -2728,8 +2723,8 @@
               </div>
             </div>
             <div class="review-zh-line">${esc(sent.zh || "（暂无译文）")}</div>
-          </div>`);
-      }
+          </div>`;
+      });
 
       const title = day
         ? day.isWeekReview
@@ -2738,9 +2733,9 @@
         : "复习句子";
       const tip = day
         ? day.isWeekReview
-          ? `本周 ${items.length} 句（含原词+派生词）；点 🔊 听整句，点 👁 看中文`
-          : `今日 ${items.length} 句（含原词+派生词）；点 🔊 听整句，点 👁 看中文`
-        : `当前 ${items.length} 句（含原词+派生词）；点 🔊 听整句，点 👁 看中文`;
+          ? `本周 ${items.length} 句（原词+派生词，已乱序）；点 🔊 听整句，点 👁 看中文`
+          : `今日 ${items.length} 句（原词+派生词，已乱序）；点 🔊 听整句，点 👁 看中文`
+        : `当前 ${items.length} 句（原词+派生词，已乱序）；点 🔊 听整句，点 👁 看中文`;
 
       return `
         <section class="review-block">
