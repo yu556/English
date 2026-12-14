@@ -1453,6 +1453,7 @@
               <button type="button" data-mode="flash">闪卡</button>
               <button type="button" data-mode="quiz">测验</button>
               <button type="button" data-mode="spell">拼写</button>
+              <button type="button" data-mode="sentence">句子</button>
             </div>
             <div class="toolbar-right">
               <button type="button" class="hide-btn" id="hideEnBtn" aria-pressed="false" title="隐藏英文，只看中文">只看中文</button>
@@ -1876,6 +1877,7 @@
                   </div>
                   <div class="plan-day-actions">
                     <button type="button" class="btn ghost" data-plan-open="${d.day}" data-plan-mode="browse">${isWeekReview ? "总复习" : "看词"}</button>
+                    <button type="button" class="btn ghost" data-plan-open="${d.day}" data-plan-mode="sentence">句子</button>
                     <button type="button" class="btn primary" data-plan-open="${d.day}" data-plan-mode="flash">闪卡</button>
                     ${isDone
                       ? `<button type="button" class="btn ok" data-plan-undone="${d.day}">已完成</button>`
@@ -2081,6 +2083,8 @@
       else if (state.mode === "browse") main.innerHTML = renderBrowse();
       else if (state.mode === "flash") main.innerHTML = renderFlash();
       else if (state.mode === "quiz") main.innerHTML = renderQuiz();
+      else if (state.mode === "spell") main.innerHTML = renderSpell();
+      else if (state.mode === "sentence") main.innerHTML = renderSentence();
       else main.innerHTML = renderSpell();
 
       if (state.mode === "spell" && !state.spell.answered) {
@@ -2763,9 +2767,9 @@
         ? `<div class="lesson-banner">${
             state.dayWords
               ? (currentPlanDay() && currentPlanDay().isWeekReview
-                  ? "本周总复习：下面是本周全部词。滚到课末有对应复习句子。"
-                  : "今日计划词在这里。滚到课末：有几词就几句复习。")
-              : "先看口诀。滑到课末：点 👁 看中文，点任意单词看发音和意思。"
+                  ? "本周总复习词表。句子练习请点上方「句子」。"
+                  : "今日计划词在这里。句子练习请点上方「句子」。")
+              : "先看口诀。句子练习请点上方「句子」。"
           }</div>`
         : `<div class="lesson-banner"><strong>${esc(state.prefix)}</strong> · ${esc(PREFIX_NOTE[state.prefix] || "")}</div>`;
 
@@ -2813,7 +2817,13 @@
             }).join("")}
           </div>
         </section>
-      `).join("") + renderReview();
+      `).join("");
+    }
+
+    function renderSentence() {
+      const review = renderReview();
+      if (review) return review;
+      return `<div class="empty">当前没有可练习的句子。请先在「计划」里选择一天，或切到有单词的课程。</div>`;
     }
 
     function ensureFlashQueue() {
