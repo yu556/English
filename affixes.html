@@ -2647,15 +2647,29 @@
       const meaning = item.meaning || "";
       const pos = String(item.pos || "").toLowerCase();
       const m = String(meaning).split(/[；;]/)[0].trim() || "……";
-      const bare = m.replace(/的$/g, "") || m;
+      const bare = m.replace(/[的地得]$/g, "") || m;
       if (pos.startsWith("adj")) {
-        return { en: `This word is ${term}.`, zh: `这个词是${m}。` };
+        if (/贵|便宜|廉价|价格|负担|买不起/.test(m)) return { en: `This bag is ${term}.`, zh: `这个包是${m}。` };
+        if (/正确|错误|准确|误差|完整|清楚|含糊/.test(m)) return { en: `The answer is ${term}.`, zh: `这个答案是${m}。` };
+        if (/开心|快乐|难受|舒服|不安|耐心|友好|健康|幸运|确定|高兴|忧虑|自在/.test(m)) {
+          return { en: `He feels ${term} today.`, zh: `他今天觉得${bare}。` };
+        }
+        if (/活跃|成熟|礼貌|诚实|忠诚|残疾|失业|负责|独立|依靠/.test(m)) {
+          return { en: `This person is ${term}.`, zh: `这个人是${m}。` };
+        }
+        if (/相关|重要|必要|合适|恰当|道德|公平|合法|逻辑/.test(m)) {
+          return { en: `That idea is ${term}.`, zh: `那个想法是${m}。` };
+        }
+        if (/方便|高效|低效|实际|稳定|规律|直接|间接|可能|完美/.test(m)) {
+          return { en: `This plan is ${term}.`, zh: `这个计划是${m}。` };
+        }
+        return { en: `That is ${term}.`, zh: `那是${m}。` };
       }
       if (pos.startsWith("v")) {
-        return { en: `I ${term} every day.`, zh: `我每天都${bare}。` };
+        return { en: `Please ${term} it carefully.`, zh: `请小心地${bare}它。` };
       }
       if (pos.startsWith("n")) {
-        return { en: `I need ${term}.`, zh: `我需要${bare}。` };
+        return { en: `${term[0].toUpperCase()}${term.slice(1)} is important.`, zh: `${bare}很重要。` };
       }
       return { en: `I remember ${term}.`, zh: `我记得 ${term}（${m}）。` };
     }
