@@ -1968,8 +1968,10 @@
       if (!text) return;
       const token = ++speakToken;
       const voiceType = type === 1 || type === "1" ? "1" : "2";
+      const clean = String(text).trim();
+      const isSentence = /\s/.test(clean);
 
-      document.querySelectorAll(".speak-btn.playing, .btn.playing, .choice-speak.playing").forEach((b) => b.classList.remove("playing"));
+      document.querySelectorAll(".speak-btn.playing, .btn.playing, .choice-speak.playing, .review-speak.playing").forEach((b) => b.classList.remove("playing"));
       if (btn) btn.classList.add("playing");
 
       const clearPlaying = () => {
@@ -1978,16 +1980,40 @@
       };
 
       if (window.speechSynthesis) window.speechSynthesis.cancel();
-      if (!audioEl) audioEl = new Audio();
-      try {
-        audioEl.pause();
-        audioEl.currentTime = 0;
-      } catch (_) {}
+      if (audioEl) {
+        try {
+          audioEl.pause();
+          audioEl.currentTime = 0;
+        } catch (_) {}
+      }
 
+      // 有道 dictvoice 对整句常返回 500；整句改用浏览器语音
+      const speakLocal = () => {
+        if (!window.speechSynthesis) {
+          clearPlaying();
+          return;
+        }
+        const utter = new SpeechSynthesisUtterance(clean);
+        utter.lang = voiceType === "1" ? "en-GB" : "en-US";
+        utter.rate = 0.95;
+        utter.onend = clearPlaying;
+        utter.onerror = clearPlaying;
+        window.speechSynthesis.speak(utter);
+      };
+
+      if (isSentence) {
+        speakLocal();
+        return;
+      }
+
+      if (!audioEl) audioEl = new Audio();
       audioEl.onended = clearPlaying;
-      audioEl.onerror = clearPlaying;
-      audioEl.src = "https://dict.youdao.com/dictvoice?audio=" + encodeURIComponent(text) + "&type=" + voiceType;
-      audioEl.play().catch(clearPlaying);
+      audioEl.onerror = () => {
+        // 单词在线发音失败时，回退到本地语音
+        speakLocal();
+      };
+      audioEl.src = "https://dict.youdao.com/dictvoice?audio=" + encodeURIComponent(clean) + "&type=" + voiceType;
+      audioEl.play().catch(() => speakLocal());
     }
 
     function speakBtnTyped(word, type, label) {
