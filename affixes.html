@@ -717,7 +717,14 @@
       word-break: break-word;
     }
 
-    .review-eye {
+    .review-actions {
+      flex: 0 0 auto;
+      display: flex;
+      gap: 6px;
+    }
+
+    .review-eye,
+    .review-speak {
       flex: 0 0 auto;
       width: 34px;
       height: 34px;
@@ -728,6 +735,20 @@
       font-size: 0.95rem;
       line-height: 1;
       color: var(--muted);
+    }
+
+    .review-speak:hover,
+    .review-speak:focus-visible {
+      background: #f0fdfa;
+      border-color: #99f6e4;
+      color: #0f766e;
+      outline: none;
+    }
+
+    .review-speak.playing {
+      background: #ccfbf1;
+      border-color: #5eead4;
+      color: #0f766e;
     }
 
     .review-eye[aria-pressed="true"] {
@@ -2644,7 +2665,10 @@
           <div class="review-line">
             <div class="review-en-row">
               <div class="review-sent">${linkifySentence(sent.en, targets)}</div>
-              <button type="button" class="review-eye" data-review-eye aria-label="显示中文" aria-pressed="false" title="显示中文">👁</button>
+              <div class="review-actions">
+                <button type="button" class="review-speak speak-btn" data-speak="${esc(sent.en)}" data-speak-type="2" aria-label="朗读整句" title="朗读整句">🔊</button>
+                <button type="button" class="review-eye" data-review-eye aria-label="显示中文" aria-pressed="false" title="显示中文">👁</button>
+              </div>
             </div>
             <div class="review-zh-line">${esc(sent.zh || "（暂无译文）")}</div>
           </div>`);
@@ -2657,9 +2681,9 @@
         : "复习句子";
       const tip = day
         ? day.isWeekReview
-          ? `本周共 ${pairs.length} 词，一词一句；点 👁 看中文`
-          : `今日 ${pairs.length} 词，一词一句；点 👁 看中文`
-        : `当前 ${pairs.length} 词，一词一句；点 👁 看中文`;
+          ? `本周共 ${pairs.length} 词，一词一句；点 🔊 听整句，点 👁 看中文`
+          : `今日 ${pairs.length} 词，一词一句；点 🔊 听整句，点 👁 看中文`
+        : `当前 ${pairs.length} 词，一词一句；点 🔊 听整句，点 👁 看中文`;
 
       return `
         <section class="review-block">
