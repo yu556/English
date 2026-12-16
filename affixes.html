@@ -2655,7 +2655,7 @@
     function renderLessonHitModal(term, hits) {
       const main = hits[0];
       const formulaText =
-        main.role === "derived" && main.base
+        main.role === "derived" && main.base && !main.note
           ? main.kind === "suffix"
             ? `${main.base} + ${main.affix}`
             : `${main.affix} + ${main.base}`
@@ -3143,7 +3143,7 @@
                   ${base}
                   <div class="side">
                     <div class="en">${paint(w.word, w.mark, w.kind)}</div>
-                    ${formula(w) ? `<div class="formula">${esc(formula(w))}</div>` : ""}
+                    ${(!w.note && formula(w)) ? `<div class="formula">${esc(formula(w))}</div>` : ""}
                     <div class="meta-row">${speakBtn(w.word)} <span class="pos-badge">${esc(w.pos)}</span></div>
                     <div class="ipa">${esc(w.ipa || "")}</div>
                     <div class="zh">${zhText(w.meaning)}</div>
