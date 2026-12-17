@@ -2148,9 +2148,14 @@
       return paint(item.word, item.mark, item.kind);
     }
 
+    function affixLabel(affix) {
+      return String(affix || "").replace(/^-+|-+$/g, "");
+    }
+
     function formula(w) {
       if (!w.base) return "";
-      return w.kind === "suffix" ? `${w.base} + ${w.prefix}` : `${w.prefix} + ${w.base}`;
+      const aff = affixLabel(w.prefix);
+      return w.kind === "suffix" ? `${w.base} + ${aff}` : `${aff} + ${w.base}`;
     }
 
     function reviewTermsFor(lesson) {
@@ -2657,8 +2662,8 @@
       const formulaText =
         main.role === "derived" && main.base && !main.note
           ? main.kind === "suffix"
-            ? `${main.base} + ${main.affix}`
-            : `${main.affix} + ${main.base}`
+            ? `${main.base} + ${affixLabel(main.affix)}`
+            : `${affixLabel(main.affix)} + ${main.base}`
           : "";
       const related =
         main.role === "derived" && main.base
