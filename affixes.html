@@ -1360,6 +1360,58 @@
       margin-bottom: 8px;
     }
     .done-box p { color: var(--muted); margin-bottom: 16px; }
+    .done-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-bottom: 8px;
+    }
+    .wrong-panel {
+      text-align: left;
+      margin: 20px auto 0;
+      max-width: 420px;
+      padding: 14px 16px;
+      border: 1px solid #fecaca;
+      border-radius: 14px;
+      background: #fff7f7;
+    }
+    .wrong-panel h4 {
+      font-size: 0.95rem;
+      margin: 0 0 10px;
+      color: var(--danger);
+    }
+    .wrong-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 10px;
+    }
+    .wrong-list li {
+      padding: 10px 0;
+      border-top: 1px solid #fecaca;
+    }
+    .wrong-list li:first-child { border-top: 0; padding-top: 0; }
+    .wrong-word {
+      font-family: Fraunces, Georgia, serif;
+      font-size: 1.15rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .wrong-meta {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-top: 4px;
+      line-height: 1.45;
+    }
+    .wrong-typed {
+      color: var(--danger);
+      text-decoration: line-through;
+      word-break: break-all;
+    }
 
     /* Mobile course sheet */
     .backdrop {
@@ -1573,7 +1625,7 @@
       planDone: loadPlanDone(),
       flash: { queue: [], index: 0, flipped: false },
       quiz: { queue: [], index: 0, answered: false, choices: [], score: 0, picked: null },
-      spell: { queue: [], index: 0, answered: false, correct: false, input: "", score: 0, hint: false },
+      spell: { queue: [], index: 0, answered: false, correct: false, input: "", score: 0, hint: false, wrong: [] },
     };
 
     function loadPlanDone() {
@@ -3321,7 +3373,30 @@
         state.spell.input = "";
         state.spell.score = 0;
         state.spell.hint = false;
+        state.spell.wrong = [];
       }
+    }
+
+    function spellWrongHtml(wrong) {
+      if (!wrong.length) {
+        return `<p style="margin-top:8px">全部拼对了，很棒。</p>`;
+      }
+      return `
+        <div class="wrong-panel">
+          <h4>错题 ${wrong.length} 个（可对照复习）</h4>
+          <ul class="wrong-list">
+            ${wrong.map((item) => `
+              <li>
+                <div class="wrong-word">
+                  <strong>${esc(item.word)}</strong>
+                  <button type="button" class="speak-btn" data-speak="${esc(item.word)}" aria-label="朗读 ${esc(item.word)}">🔊</button>
+                </div>
+                <div class="wrong-meta">${zhText(item.meaning)}${item.ipa ? " · " + esc(item.ipa) : ""}</div>
+                <div class="wrong-meta">你写的：<span class="wrong-typed">${item.typed ? esc(item.typed) : "（空）"}</span></div>
+              </li>
+            `).join("")}
+          </ul>
+        </div>`;
     }
 
     function normSpell(s) {
@@ -3334,11 +3409,19 @@
       if (!q.length) return `<div class="empty">没有可拼写的词。</div>`;
 
       if (state.spell.index >= q.length) {
+        const wrong = state.spell.wrong || [];
+        const wrongCount = wrong.length;
         return `
           <div class="done-box">
             <h3>拼写结束</h3>
-            <p>正确 ${state.spell.score} / ${q.length}</p>
-            <button type="button" class="btn primary" data-spell-restart>再拼一轮</button>
+            <p>正确 ${state.spell.score} / ${q.length} · 错 ${wrongCount} 题</p>
+            <div class="done-actions">
+              <button type="button" class="btn primary" data-spell-restart>再拼一轮</button>
+              ${wrongCount
+                ? `<button type="button" class="btn ghost" data-spell-retry-wrong>只练这 ${wrongCount} 个错题</button>`
+                : ""}
+            </div>
+            ${spellWrongHtml(wrong)}
           </div>`;
       }
 
@@ -3416,6 +3499,17 @@
         state.known.add(kid(w.word));
       } else {
         state.known.delete(kid(w.word));
+        if (!state.spell.wrong) state.spell.wrong = [];
+        state.spell.wrong.push({
+          word: w.word,
+          meaning: w.meaning,
+          ipa: w.ipa || "",
+          pos: w.pos || "",
+          prefix: w.prefix,
+          role: w.role,
+          note: w.note || "",
+          typed: String(typed || "").trim(),
+        });
       }
       saveKnown();
       speak(w.word);
@@ -3683,6 +3777,30 @@
 
       if (e.target.closest("[data-spell-restart]")) {
         state.spell.queue = [];
+        state.spell.wrong = [];
+        render();
+        return;
+      }
+
+      if (e.target.closest("[data-spell-retry-wrong]")) {
+        const wrong = state.spell.wrong || [];
+        if (!wrong.length) return;
+        state.spell.queue = shuffle(wrong.map((item) => ({
+          word: item.word,
+          meaning: item.meaning,
+          ipa: item.ipa,
+          pos: item.pos,
+          prefix: item.prefix,
+          role: item.role,
+          note: item.note,
+        })));
+        state.spell.index = 0;
+        state.spell.answered = false;
+        state.spell.correct = false;
+        state.spell.input = "";
+        state.spell.score = 0;
+        state.spell.hint = false;
+        state.spell.wrong = [];
         render();
       }
     });
