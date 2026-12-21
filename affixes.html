@@ -815,12 +815,16 @@
     .word-modal {
       display: none;
       position: fixed;
-      left: 50%;
-      top: 50%;
-      transform: translate(-50%, -50%);
+      inset: 0;
+      margin: auto;
       width: min(440px, calc(100vw - 28px));
+      height: fit-content;
       max-height: min(78vh, 640px);
       z-index: 41;
+      /* avoid translate(-50%,-50%) half-pixel blur on Windows */
+      transform: none;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: geometricPrecision;
     }
 
     .word-modal.open { display: block; }
@@ -833,6 +837,7 @@
       padding: 18px 16px 16px;
       overflow: auto;
       max-height: min(78vh, 640px);
+      color: var(--ink);
     }
 
     .word-modal-card .wm-top {
@@ -961,13 +966,14 @@
       flex-wrap: wrap;
       gap: 6px 10px;
       margin-top: 8px;
-      font-size: 0.84rem;
-      color: var(--muted);
+      font-size: 0.9rem;
+      color: #44403c;
+      line-height: 1.55;
     }
 
     .word-modal-card .wm-forms span strong {
       color: var(--ink);
-      font-weight: 600;
+      font-weight: 700;
     }
 
     .word-modal-card .wm-ex {
@@ -976,13 +982,21 @@
       border-radius: 10px;
       background: #fff;
       border: 1px solid var(--line);
-      font-size: 0.88rem;
-      line-height: 1.5;
+      font-size: 0.92rem;
+      line-height: 1.55;
+      color: var(--ink);
     }
 
     .word-modal-card .wm-ex .zh {
       margin-top: 4px;
-      color: var(--muted);
+      color: #44403c;
+      font-weight: 500;
+    }
+
+    .word-modal-card .wm-ipa {
+      color: #0f766e;
+      font-weight: 600;
+      opacity: 1;
     }
 
     .word-modal-card .wm-related h4 {
@@ -2848,10 +2862,58 @@
       }
     }
 
+    function onlineToRichCache(term, info) {
+      const phonetic = String(info.phonetic || "").replace(/^\/|\/$/g, "");
+      const trs = [];
+      const zh = String(info.zh || "").trim();
+      if (zh) trs.push(zh);
+      for (const m of info.meanings || []) {
+        const pos = m.pos ? String(m.pos) + ". " : "";
+        for (const d of (m.defs || []).slice(0, 2)) {
+          trs.push(pos + d);
+        }
+      }
+      const examples = [];
+      for (const m of info.meanings || []) {
+        for (const ex of m.examples || []) {
+          if (examples.length >= 2) break;
+          if (ex) examples.push({ en: ex, zh: "" });
+        }
+        if (examples.length >= 2) break;
+      }
+      return {
+        word: term,
+        uk: phonetic,
+        us: phonetic,
+        trs,
+        forms: [],
+        examples,
+        exam: [],
+      };
+    }
+
+    function showRichWordModal(clean, cached, lessonHits) {
+      const card = document.getElementById("wordModalCard");
+      const modal = document.getElementById("wordModal");
+      const backdrop = document.getElementById("wordBackdrop");
+      card.innerHTML = `
+        <div class="wm-top">
+          ${richDictTitle(clean, cached)}
+          <button type="button" class="wm-close" data-close-word aria-label="关闭">×</button>
+        </div>
+        ${renderRichDictBody(clean, cached, lessonHits)}`;
+      modal.hidden = false;
+      backdrop.hidden = false;
+      requestAnimationFrame(() => {
+        modal.classList.add("open");
+        backdrop.classList.add("open");
+      });
+    }
+
     async function fetchDict(term) {
       const key = String(term || "").toLowerCase();
       if (dictCache.has(key)) return dictCache.get(key);
-      const result = { phonetic: "", meanings: [], zh: localZh(key) };
+      const result = { phonetic: "", meanings: [], zh: localZh(key), examples: [] };
       try {
         const res = await fetch("https://api.dictionaryapi.dev/api/v2/entries/en/" + encodeURIComponent(key));
         if (res.ok) {
@@ -2876,6 +2938,10 @@
         /* ignore */
       }
       if (!result.zh) result.zh = await fetchZhOnline(term);
+      // One-character machine glosses are usually too thin — keep them but still show English defs
+      if (result.zh && /[\u4e00-\u9fff]/.test(result.zh) && result.zh.replace(/[^\u4e00-\u9fff]/g, "").length <= 1) {
+        result.weakZh = true;
+      }
       dictCache.set(key, result);
       return result;
     }
@@ -2887,28 +2953,15 @@
       const lessonHits = findTermHits(clean);
       const cached = WORD_DICT[key];
 
-      // Prefer lesson teaching card when this word is in the current lesson
-      if (lessonHits.length) {
-        renderLessonHitModal(clean, lessonHits);
+      // Prefer full dictionary card so every tap looks equally clear;
+      // lesson teaching notes still appear in the "本课相关" section.
+      if (cached && (cached.trs || []).length) {
+        showRichWordModal(clean, cached, lessonHits);
         return;
       }
 
-      if (cached && (cached.trs || []).length) {
-        const card = document.getElementById("wordModalCard");
-        const modal = document.getElementById("wordModal");
-        const backdrop = document.getElementById("wordBackdrop");
-        card.innerHTML = `
-          <div class="wm-top">
-            ${richDictTitle(clean, cached)}
-            <button type="button" class="wm-close" data-close-word aria-label="关闭">×</button>
-          </div>
-          ${renderRichDictBody(clean, cached, lessonHits)}`;
-        modal.hidden = false;
-        backdrop.hidden = false;
-        requestAnimationFrame(() => {
-          modal.classList.add("open");
-          backdrop.classList.add("open");
-        });
+      if (lessonHits.length) {
+        renderLessonHitModal(clean, lessonHits);
         return;
       }
 
@@ -2917,43 +2970,34 @@
         clean,
         `
         <div class="wm-meta">${speakBtn(clean)}<span class="pos-badge">查询中</span></div>
-        <div class="wm-zh">${knownZh ? esc(knownZh) : "正在查询中文意思…"}</div>`
+        <div class="wm-zh">${knownZh ? esc(knownZh) : "正在查询完整释义…"}</div>`
       );
 
       const info = await fetchDict(clean);
       const card = document.getElementById("wordModalCard");
       if (!card || card.querySelector(".wm-word")?.textContent !== clean) return;
-      const zh = info.zh || knownZh;
+
+      const rich = onlineToRichCache(clean, { ...info, zh: info.zh || knownZh });
+      if ((rich.trs || []).length || (rich.examples || []).length) {
+        // Keep same rich layout as offline dictionary hits
+        showRichWordModal(clean, rich, lessonHits);
+        return;
+      }
 
       card.innerHTML = `
         <div class="wm-top">
           <div class="wm-title-row">
             <div class="wm-word">${esc(clean)}</div>
-            ${zh ? `<div class="wm-word-zh">- ${esc(zh)}</div>` : ""}
           </div>
           <button type="button" class="wm-close" data-close-word aria-label="关闭">×</button>
         </div>
+        <div class="wm-section-title" style="margin-top:0">发音</div>
         <div class="wm-phone-row">
           <div class="wm-phone"><span>英</span> ${speakBtnTyped(clean, 1, "英音")}</div>
-          <div class="wm-phone"><span>美</span> ${speakBtnTyped(clean, 2, "美音")}
-            ${info.phonetic ? `<span class="wm-ipa">${esc(info.phonetic)}</span>` : ""}
-          </div>
+          <div class="wm-phone"><span>美</span> ${speakBtnTyped(clean, 2, "美音")}</div>
         </div>
-        <div class="wm-section-title">中文意思</div>
-        ${zh ? `<div class="wm-tr">${esc(zh)}</div>` : `<div class="wm-tr">暂时查不到中文释义，可点喇叭听发音。</div>`}
-        ${
-          !zh && (info.meanings || []).length
-            ? `<div class="wm-section-title">英文参考</div>${(info.meanings || [])
-                .slice(0, 2)
-                .map(
-                  (m) => `<div class="wm-tr"><strong>${esc(m.pos || "释义")}</strong><br>${m.defs
-                    .slice(0, 2)
-                    .map((d) => esc(d))
-                    .join("<br>")}</div>`
-                )
-                .join("")}`
-            : ""
-        }`;
+        <div class="wm-section-title">常见释义</div>
+        <div class="wm-tr">暂时查不到释义，可点喇叭听发音。</div>`;
     }
 
     function closeWordModal() {
